@@ -16,16 +16,16 @@ interface RouteState {
   slug?: string;
 }
 
-function parseHash(): RouteState {
-  const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  if (!raw || raw === '') return { route: 'home' };
-  if (raw === 'real-estate') return { route: 'real-estate' };
-  if (raw === 'industries') return { route: 'industries' };
-  if (raw === 'services') return { route: 'services' };
-  if (raw === 'portfolio') return { route: 'portfolio' };
-  if (raw === 'contact') return { route: 'contact' };
-  if (raw.startsWith('portfolio/')) {
-    const slug = raw.slice('portfolio/'.length);
+function parseRoutePath(rawPath: string): RouteState {
+  const clean = rawPath.replace(/^\/+|\/+$/g, '').trim();
+  if (!clean) return { route: 'home' };
+  if (clean === 'real-estate') return { route: 'real-estate' };
+  if (clean === 'industries') return { route: 'industries' };
+  if (clean === 'services') return { route: 'services' };
+  if (clean === 'portfolio') return { route: 'portfolio' };
+  if (clean === 'contact') return { route: 'contact' };
+  if (clean.startsWith('portfolio/')) {
+    const slug = clean.slice('portfolio/'.length);
     const exists = PORTFOLIO_CONCEPTS.some((c) => c.slug === slug);
     if (exists) return { route: 'project', slug };
     return { route: 'portfolio' };
@@ -33,35 +33,47 @@ function parseHash(): RouteState {
   return { route: 'home' };
 }
 
+function getCurrentRoute(): RouteState {
+  const hashRaw = window.location.hash.replace(/^#\/?/, '').trim();
+  if (hashRaw) {
+    return parseRoutePath(hashRaw);
+  }
+  return parseRoutePath(window.location.pathname);
+}
+
 export default function App() {
-  const [routeState, setRouteState] = useState<RouteState>(() => parseHash());
+  const [routeState, setRouteState] = useState<RouteState>(() => getCurrentRoute());
 
   useEffect(() => {
-    const onHashChange = () => {
-      setRouteState(parseHash());
+    const onLocationChange = () => {
+      setRouteState(getCurrentRoute());
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', onLocationChange);
+    window.addEventListener('popstate', onLocationChange);
+    return () => {
+      window.removeEventListener('hashchange', onLocationChange);
+      window.removeEventListener('popstate', onLocationChange);
+    };
   }, []);
 
   const navigate = (route: PageRoute) => {
-    const hashMap: Record<Exclude<PageRoute, 'project'>, string> = {
-      home: '#/',
-      services: '#/services',
-      'real-estate': '#/real-estate',
-      industries: '#/industries',
-      portfolio: '#/portfolio',
-      contact: '#/contact',
+    const pathMap: Record<Exclude<PageRoute, 'project'>, string> = {
+      home: '/',
+      services: '/services',
+      'real-estate': '/real-estate',
+      industries: '/industries',
+      portfolio: '/portfolio',
+      contact: '/contact',
     };
     if (route === 'project') return;
-    window.location.hash = hashMap[route];
+    window.history.pushState({}, '', pathMap[route]);
     setRouteState({ route });
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const openProject = (slug: string) => {
-    window.location.hash = `#/portfolio/${slug}`;
+    window.history.pushState({}, '', `/portfolio/${slug}`);
     setRouteState({ route: 'project', slug });
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
