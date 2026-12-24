@@ -6,51 +6,133 @@ export const INDUSTRIES: IndustryProfile[] = [
     title: 'Real Estate',
     featured: true,
     route: 'real-estate',
+    relatedCategory: 'Real Estate',
     summary:
-      'Websites, listing catalogues, enquiry capture, WhatsApp booking, CRM workflows, rental triage, and media systems for brokerages, agencies, developers, and property managers.',
+      'Property listing websites, AI receptionists, WhatsApp booking threads, CRM pipelines, rental management, and social media workflows for agencies and developers.',
     workflows: [
       'Property enquiry capture & qualification',
       'Viewing appointment scheduling',
-      'Real estate CRM & pipeline sync',
-      'Rental & tenant communication flows',
-      'Social media & listing video workflows',
+      'CRM pipeline & rental triage',
     ],
-    conceptCount: 12,
   },
   {
-    id: 'hospitality',
-    title: 'Hospitality & Wellness',
+    id: 'dental-practices',
+    title: 'Dental Practices',
+    relatedCategory: 'AI Agents & Receptionists',
     summary:
-      'Direct booking websites, guest enquiry assistants, pre-arrival message flows, and review request systems built for boutique hotels, retreats, and studios.',
+      'Calm clinic websites, after-hours patient enquiry handling, appointment request flows, and hygiene recall reminders that lighten front-desk load.',
     workflows: [
-      'Direct room & service enquiry routing',
-      'Pre-arrival FAQ & confirmation messaging',
-      'Event & private hire intake',
+      'New patient enquiry intake',
+      'Recall & pre-visit reminders',
+      'Clear human transfer for clinical questions',
     ],
-    conceptCount: 1,
+  },
+  {
+    id: 'veterinary-practices',
+    title: 'Veterinary Practices',
+    relatedCategory: 'AI Agents & Receptionists',
+    summary:
+      'Structured booking guidance, vaccination reminder emails, repeat-prescription request forms, and immediate emergency routing for pet owners.',
+    workflows: [
+      'Routine appointment requests',
+      'Vaccination & check-up reminders',
+      'Emergency line priority routing',
+    ],
+  },
+  {
+    id: 'medical-clinics',
+    title: 'Medical Clinics',
+    relatedCategory: 'AI Agents & Receptionists',
+    summary:
+      'Accessible clinic websites, administrative FAQ assistants, intake form routing, and structured callback logs designed strictly around non-clinical admin.',
+    workflows: [
+      'Admin FAQ & directions replies',
+      'Callback request logging',
+      'Strict escalation for clinical queries',
+    ],
+  },
+  {
+    id: 'hotels-hospitality',
+    title: 'Hotels & Hospitality',
+    relatedCategory: 'Website Development',
+    summary:
+      'Direct booking showcases, guest pre-arrival messaging, event hire enquiries, and follow-up emails built for boutique hotels and venues.',
+    workflows: [
+      'Direct stay & group hire intake',
+      'Pre-arrival check-in guidance',
+      'Post-stay feedback invitations',
+    ],
+  },
+  {
+    id: 'shopify-ecommerce',
+    title: 'Shopify & Ecommerce Businesses',
+    relatedCategory: 'Shopify & Ecommerce',
+    summary:
+      'Custom Shopify storefronts, product page polish, post-purchase email automation, order-status triage, and social catalogue video workflows.',
+    workflows: [
+      'Storefront design & conversion flow',
+      'Post-purchase & reorder email flows',
+      'Product launch & ad video kits',
+    ],
+  },
+  {
+    id: 'professional-services',
+    title: 'Professional Services',
+    relatedCategory: 'Business Automation & CRM',
+    summary:
+      'Credible websites, structured consultation intake, CRM deal tracking, onboarding checklists, and polite proposal follow-ups for advisory firms.',
+    workflows: [
+      'Consultation brief qualification',
+      'Client onboarding checklists',
+      'Proposal follow-up reminders',
+    ],
+  },
+  {
+    id: 'beauty-wellness',
+    title: 'Beauty & Wellness',
+    relatedCategory: 'Social Media Automation',
+    summary:
+      'Polished treatment websites, booking reminders, skincare/product storefront flows, and steady short-form social content calendars.',
+    workflows: [
+      'Treatment menu & booking flow',
+      'Appointment reminder sequences',
+      'Multi-channel social draft queues',
+    ],
   },
   {
     id: 'home-services',
-    title: 'Home Services & Trades',
+    title: 'Home Services',
+    relatedCategory: 'Business Automation & CRM',
     summary:
-      'Quote intake websites, missed-call SMS recovery, job triage workflows, and appointment dispatch systems for contractors, electricians, and HVAC teams.',
+      'Quote intake websites, missed-call follow-up messages, job triage boards, and appointment reminders for contractors and repair teams.',
     workflows: [
-      'Structured photo & scope quote intake',
-      'After-hours call follow-up',
-      'Job scheduling & reminder sequences',
+      'Structured job & postcode intake',
+      'Missed-call SMS recovery',
+      'Quote follow-up automation',
     ],
-    conceptCount: 1,
   },
   {
-    id: 'local-retail',
-    title: 'Local Retail & Showrooms',
+    id: 'local-businesses',
+    title: 'Local Businesses',
+    relatedCategory: 'Website Development',
     summary:
-      'Clean product showcase websites, stock enquiry workflows, consultation booking, and repeat-customer email systems for showrooms and specialty stores.',
+      'Clean, mobile-ready websites, enquiry forms, local email lists, and simple operational workflows that replace messy paper or inbox notes.',
     workflows: [
-      'Digital catalogue & availability lookup',
-      'Showroom consultation booking',
-      'Order status & pickup notifications',
+      'Clear service & hours pages',
+      'Direct email enquiry routing',
+      'Repeatable social content drafts',
     ],
-    conceptCount: 1,
+  },
+  {
+    id: 'founders-growing-companies',
+    title: 'Founders & Growing Companies',
+    relatedCategory: 'Business Automation & CRM',
+    summary:
+      'Practical n8n workflows, CRM foundations, launch landing pages, product video explainers, and connected customer systems built to scale cleanly.',
+    workflows: [
+      'Cross-tool workflow orchestration',
+      'Launch websites & demo videos',
+      'Internal ops & reporting digests',
+    ],
   },
 ];

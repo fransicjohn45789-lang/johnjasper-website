@@ -1,0 +1,302 @@
+import type { ServicePageData } from '../types/site';
+
+export const SERVICES_LIST: ServicePageData[] = [
+  {
+    slug: 'ai-receptionists-voice-agents',
+    index: '01',
+    title: 'AI Receptionists & Voice Agents',
+    shortTitle: 'AI Receptionists',
+    contactEmail: 'service',
+    headline: 'Answer every enquiry promptly, even when your team is occupied or closed.',
+    summary:
+      'Structured voice and front-desk reception workflows that greet callers, answer verified common questions, capture enquiry details, and route urgent matters straight to your team.',
+    problemsSolved: [
+      'Missed phone enquiries going to voicemail while staff assist in-person clients or attend appointments.',
+      'Repeated front-desk interruptions for opening hours, basic service information, and appointment availability.',
+      'Unstructured voicemail messages missing key contact details, urgency, or enquiry context.',
+    ],
+    whatWeBuild: [
+      { name: 'Call greeting & intent routing', detail: 'Separates bookings, general enquiries, urgent issues, and sensitive discussions immediately.' },
+      { name: 'After-hours enquiry capture', detail: 'Records structured caller notes and delivers clear summaries into your team inbox or CRM.' },
+      { name: 'Appointment booking guidance', detail: 'Directs eligible callers to approved booking slots or sends follow-up scheduling emails.' },
+      { name: 'Warm human escalation rules', detail: 'Transfers complaints, billing disputes, clinical questions, and negotiations to staff.' },
+    ],
+    integrations: ['Authorized telephony lines', 'Email notifications', 'Calendar systems', 'CRM contact logs', 'WhatsApp follow-up triggers'],
+    handoverRules: [
+      'Medical, dental, and veterinary symptoms never receive automated diagnosis or triage promises.',
+      'Pricing negotiations, legal queries, refunds, and emergency issues escalate directly to human staff.',
+    ],
+    relatedCategory: 'AI Agents & Receptionists',
+  },
+  {
+    slug: 'whatsapp-messaging-automation',
+    index: '02',
+    title: 'WhatsApp & Customer Messaging Automation',
+    shortTitle: 'Messaging Automation',
+    contactEmail: 'service',
+    headline: 'Turn casual customer messages into structured enquiries and confirmed appointments.',
+    summary:
+      'Organized messaging workflows for businesses whose customers prefer quick replies through WhatsApp, web chat, or direct email threads — built with strict human pause controls.',
+    problemsSolved: [
+      'Customer messages scattered across personal employee phones with no shared visibility.',
+      'Slow manual typing for repeated brochure, pricing-guide, parking, or availability replies.',
+      'Lost leads when staff open a chat during busy hours and forget to reply later.',
+    ],
+    whatWeBuild: [
+      { name: 'Guided quick-reply intake flows', detail: 'Captures customer needs, timing, and preferred options in two or three taps.' },
+      { name: 'Instant document & info delivery', detail: 'Shares approved service guides, menus, product info, or booking links accurately.' },
+      { name: 'Reminder & confirmation sequences', detail: 'Reduces missed appointments with clear pre-visit reminders and reschedule paths.' },
+      { name: 'Shared inbox handoff', detail: 'One-click pause transfers the conversation seamlessly to a team member.' },
+    ],
+    integrations: ['Authorized WhatsApp Business providers', 'Instagram & Facebook message workflows', 'Email follow-up', 'CRM pipeline sync', 'Booking calendars'],
+    handoverRules: [
+      'Messaging platforms listed here are client integration options only — John Jasper handles all project enquiries exclusively by email.',
+      'Automated sequences stop immediately whenever a human team member takes over the thread.',
+    ],
+    relatedCategory: 'AI Agents & Receptionists',
+  },
+  {
+    slug: 'ai-agents-intelligent-assistants',
+    index: '03',
+    title: 'AI Agents & Intelligent Assistants',
+    shortTitle: 'AI Agents',
+    contactEmail: 'service',
+    headline: 'Practical assistants trained strictly on your verified business information.',
+    summary:
+      'Focused internal and customer-facing assistants that answer approved questions, qualify enquiries, summarize incoming documents, and draft staff responses for human review.',
+    problemsSolved: [
+      'Teams spending hours drafting similar replies to recurring sales and customer-support questions.',
+      'Website visitors leaving when they cannot quickly locate policies, specs, or service scope.',
+      'Inconsistent internal answers across staff members handling client onboarding.',
+    ],
+    whatWeBuild: [
+      { name: 'Website enquiry & FAQ assistants', detail: 'Answers strictly from approved policies, service descriptions, and product specifications.' },
+      { name: 'Lead qualification assistants', detail: 'Gathers budget band, timeline, and goals into structured briefs before agent review.' },
+      { name: 'Internal draft & summary helpers', detail: 'Prepares concise call notes, ticket summaries, and draft replies for staff sign-off.' },
+      { name: 'Strict boundary & refusal guardrails', detail: 'Flags out-of-scope questions rather than guessing or inventing policies.' },
+    ],
+    integrations: ['Business websites', 'Email inboxes', 'Helpdesk queues', 'CRM notes', 'Shopify product catalogues', 'Internal documentation'],
+    handoverRules: [
+      'Assistants never issue medical, legal, tax, mortgage, or binding contract commitments.',
+      'Drafted outbound proposals and sensitive client communications require human approval.',
+    ],
+    relatedCategory: 'AI Agents & Receptionists',
+  },
+  {
+    slug: 'n8n-workflow-automation',
+    index: '04',
+    title: 'n8n & Business Workflow Automation',
+    shortTitle: 'Workflow Automation',
+    contactEmail: 'service',
+    headline: 'Connect the tools you already use and eliminate repetitive copy-paste work.',
+    summary:
+      'Reliable multi-step automation workflows built around n8n and authorized webhooks so enquiries, orders, invoices, reminders, and team updates flow accurately without manual chasing.',
+    problemsSolved: [
+      'Staff manually copying leads from web forms into spreadsheets, emails, and CRM records.',
+      'Dropped handoffs between sales, operations, billing, and customer support.',
+      'Fragile undocumented zaps that fail silently without alerts or clear error recovery.',
+    ],
+    whatWeBuild: [
+      { name: 'End-to-end lead routing pipelines', detail: 'Captures, cleans, deduplicates, tags, and assigns enquiries automatically.' },
+      { name: 'Order, onboarding & task triggers', detail: 'Generates structured checklists, folders, and welcome emails when jobs start.' },
+      { name: 'Scheduled reporting summaries', detail: 'Compiles clean daily or weekly operational digests directly to staff email.' },
+      { name: 'Error alerts & documentation', detail: 'Includes clear workflow diagrams, retry handling, and written maintenance notes.' },
+    ],
+    integrations: ['n8n workflows', 'Webhooks & authorized APIs', 'Email systems', 'Google Workspace & spreadsheets', 'CRM platforms', 'Shopify order events'],
+    handoverRules: [
+      'High-risk financial approvals, refunds, and data deletions include mandatory manual confirmation steps.',
+      'Workflows are thoroughly tested on sample data before switching on live notifications.',
+    ],
+    relatedCategory: 'Business Automation & CRM',
+  },
+  {
+    slug: 'crm-sales-follow-up',
+    index: '05',
+    title: 'CRM & Automated Sales Follow Up',
+    shortTitle: 'CRM & Follow Up',
+    contactEmail: 'service',
+    headline: 'Keep every enquiry visible and every follow-up timely from first contact to close.',
+    summary:
+      'Clear CRM pipelines, structured contact profiles, and polite follow-up sequences so warm opportunities never go quiet simply because your team had a busy week.',
+    problemsSolved: [
+      'Leads buried inside crowded email inboxes with no owner or next action date.',
+      'Inconsistent follow-up after quotes, viewings, discovery calls, or consultations.',
+      'No simple overview of where enquiries stall across the sales cycle.',
+    ],
+    whatWeBuild: [
+      { name: 'Pipeline stage architecture', detail: 'Simple, readable stages tailored to how your business actually sells.' },
+      { name: 'Automated enquiry acknowledgement', detail: 'Sends prompt confirmation emails while assigning the lead internally.' },
+      { name: 'Post-quote & consultation follow-up', detail: 'Polite scheduled check-ins that pause automatically when the client replies.' },
+      { name: 'Source & bottleneck reporting', detail: 'Clear visibility into enquiry origins, response speed, and open follow-ups.' },
+    ],
+    integrations: ['HubSpot, Pipedrive & compatible CRMs', 'Website forms', 'Email marketing tools', 'Calendar booking systems', 'WhatsApp & SMS connectors'],
+    handoverRules: [
+      'Once a contact enters active negotiation or replies with a question, automated sequences freeze immediately.',
+      'All pricing proposals and contract discussions remain human-led.',
+    ],
+    relatedCategory: 'Business Automation & CRM',
+  },
+  {
+    slug: 'social-media-automation',
+    index: '06',
+    title: 'Social Media Automation & Content Publishing',
+    shortTitle: 'Social Automation',
+    contactEmail: 'service',
+    headline: 'Stay consistently visible across platforms without rewriting every post by hand.',
+    summary:
+      'Repeatable content adaptation and scheduling workflows that turn one source brief, product update, or listing into platform-ready drafts for TikTok, Instagram, Facebook, and YouTube.',
+    problemsSolved: [
+      'Businesses going weeks without posting because formatting content takes too much time.',
+      'Copy-pasting identical text across TikTok, Instagram, Facebook, and YouTube regardless of audience format.',
+      'Lack of a structured review step before prices, promotions, or details go public.',
+    ],
+    whatWeBuild: [
+      { name: 'Multi-platform adaptation workflows', detail: 'Transforms one brief into captions, scripts, and formats suited for each channel.' },
+      { name: 'Approval queues & content calendars', detail: 'Gives owners a single review view before anything enters the publishing schedule.' },
+      { name: 'Campaign email coordination', detail: 'Aligns newsletter announcements with scheduled social launches.' },
+      { name: 'Authorized publishing connectors', detail: 'Uses only permitted publishing tools for scheduling approved posts.' },
+    ],
+    integrations: ['Instagram', 'Facebook', 'TikTok', 'YouTube', 'Email newsletters', 'Content approval sheets'],
+    handoverRules: [
+      'Every post passes through a mandatory human review gate to confirm accuracy, licensing, and compliance.',
+      'These platforms are supported strictly as client content workflows, not contact channels for John Jasper.',
+    ],
+    relatedCategory: 'Social Media Automation',
+  },
+  {
+    slug: 'ai-video-production',
+    index: '07',
+    title: 'AI Video Production & Advertising',
+    shortTitle: 'AI Video',
+    contactEmail: 'service',
+    headline: 'Structured promotional videos formatted cleanly for ads, websites, and social feeds.',
+    summary:
+      'Concept-to-cut video production workflows combining clear storytelling, voiceover scripting, scene sequencing, and multi-aspect exports for TikTok, Instagram, Facebook, YouTube, and product pages.',
+    problemsSolved: [
+      'High friction and cost turning new products, services, or listings into clear visual ads.',
+      'Overlong videos that fail to hold attention in the first few seconds on mobile feeds.',
+      'Missing vertical cuts for TikTok and Reels when only widescreen assets are produced.',
+    ],
+    whatWeBuild: [
+      { name: 'Short-form ad storyboards & scripts', detail: 'Tight hook, clear value explanation, visual pacing, and direct call to action.' },
+      { name: 'Product & service showcase videos', detail: 'Structured explainers tailored for landing pages, email campaigns, and storefronts.' },
+      { name: 'Widescreen & vertical adaptations', detail: 'Deliverables sized appropriately for YouTube (16:9) and TikTok / Reels (9:16).' },
+      { name: 'Caption & thumbnail preparation', detail: 'Accessible burned-in captions and clean title frames ready for upload.' },
+    ],
+    integrations: ['TikTok', 'Instagram Reels', 'Facebook Video', 'YouTube & Shorts', 'Website hero embeds', 'Email launch campaigns'],
+    handoverRules: [
+      'Scripts, visual claims, and final exports require explicit client approval before publication.',
+      'No fabricated testimonials, fake product demonstrations, or misleading before/after claims are produced.',
+    ],
+    relatedCategory: 'AI Video',
+  },
+  {
+    slug: 'website-development',
+    index: '08',
+    title: 'Website Development & Redesign',
+    shortTitle: 'Websites',
+    contactEmail: 'web',
+    headline: 'Fast, clear websites built to earn trust and convert visitors into real enquiries.',
+    summary:
+      'Clean, mobile-responsive business websites and redesigns focused on sharp typography, plain-English messaging, intuitive navigation, and direct enquiry capture.',
+    problemsSolved: [
+      'Outdated, cluttered, or slow websites that make established businesses look unprofessional.',
+      'Confusing navigation where visitors struggle to find services, policies, or how to enquire.',
+      'Disconnected contact forms that fail to route enquiries clearly to the right person.',
+    ],
+    whatWeBuild: [
+      { name: 'Multi-page business websites', detail: 'Structured pages for services, industries, FAQs, policies, and direct enquiries.' },
+      { name: 'Redesigns of underperforming sites', detail: 'Clarifies positioning, improves mobile usability, and removes visual clutter.' },
+      { name: 'Campaign landing pages', detail: 'Focused single-offer pages built for clear email or enquiry conversion.' },
+      { name: 'Connected enquiry forms', detail: 'Validated intake forms linked smoothly into email or CRM workflows.' },
+    ],
+    integrations: ['Email enquiry routing', 'CRM lead capture', 'Calendar booking embeds', 'Analytics & search metadata', 'Video embeds'],
+    handoverRules: [
+      'Final copy, legal notices, privacy text, and service terms are approved by the business owner prior to launch.',
+      'Clean written documentation and handover notes accompany every completed site.',
+    ],
+    relatedCategory: 'Website Development',
+  },
+  {
+    slug: 'shopify-ecommerce-automation',
+    index: '09',
+    title: 'Shopify Development & Ecommerce Automation',
+    shortTitle: 'Shopify & Ecommerce',
+    contactEmail: 'web',
+    headline: 'Conversion-focused Shopify storefronts connected cleanly to post-purchase operations.',
+    summary:
+      'Original Shopify store builds, theme refinements, product page clarity, and operational automations connecting orders, customer emails, stock alerts, and social shopping feeds.',
+    problemsSolved: [
+      'Messy storefronts with weak product presentation causing hesitant shoppers to abandon carts.',
+      'Manual order updates, review follow-ups, and repetitive "where is my order?" support replies.',
+      'Disconnected product feeds between Shopify, email campaigns, and social content workflows.',
+    ],
+    whatWeBuild: [
+      { name: 'Custom Shopify storefront builds', detail: 'Clean collections, sharp product pages, variant clarity, and smooth checkout paths.' },
+      { name: 'Post-purchase email automation', detail: 'Order confirmations, care guides, shipping updates, and reorder reminders.' },
+      { name: 'Support & FAQ triage workflows', detail: 'Quick answers for sizing, shipping timelines, and return policies.' },
+      { name: 'Inventory & catalogue workflows', detail: 'Low-stock alerts and structured product feeds for Instagram, Facebook, TikTok, and email.' },
+    ],
+    integrations: ['Shopify storefronts', 'Email marketing platforms', 'Instagram & Facebook shopping workflows', 'TikTok product video links', 'Customer support inboxes'],
+    handoverRules: [
+      'Payment disputes, chargebacks, refund exceptions, and supplier terms are always managed directly by store owners.',
+      'Store policy wording is confirmed by the merchant before publishing.',
+    ],
+    relatedCategory: 'Shopify & Ecommerce',
+  },
+  {
+    slug: 'real-estate-solutions',
+    index: '10',
+    title: 'Real Estate Websites & Automation',
+    shortTitle: 'Real Estate',
+    dedicatedRoute: 'real-estate',
+    contactEmail: 'service',
+    headline: 'Spend less time chasing leads and more time closing property deals.',
+    summary:
+      'Our dedicated real estate practice covering property listing websites, AI receptionists, WhatsApp booking flows, CRM pipelines, rental management, and social media workflows.',
+    problemsSolved: [
+      'Property enquiries going cold between viewings and outside office hours.',
+      'Disjointed portals, WhatsApp threads, calendars, and CRM spreadsheets.',
+      'Manual listing promotion across Instagram, Facebook, TikTok, and YouTube.',
+    ],
+    whatWeBuild: [
+      { name: 'Property & developer websites', detail: 'Residential, commercial, rental, and phased project launch showcases.' },
+      { name: 'Enquiry & viewing automation', detail: 'AI receptionists, WhatsApp booking threads, and travel-buffered calendars.' },
+      { name: 'CRM & rental operations', detail: 'Pipeline management, buyer matching, tenant requests, and follow-up flows.' },
+      { name: 'Property media workflows', detail: 'Promotional video storyboards and multi-platform social publishing queues.' },
+    ],
+    integrations: ['Authorized listing feeds', 'CRM systems', 'WhatsApp & Email', 'Instagram, Facebook, TikTok & YouTube workflows', 'Calendar scheduling'],
+    handoverRules: [
+      'Price negotiations, contracts, legal disclosures, mortgage discussions, and deposit disputes always route to human specialists.',
+    ],
+    relatedCategory: 'Real Estate',
+  },
+  {
+    slug: 'author-publicity',
+    index: '11',
+    title: 'Author Publicity (Secondary Service)',
+    shortTitle: 'Author Publicity',
+    secondary: true,
+    contactEmail: 'web',
+    headline: 'Focused visibility planning and launch materials for independent and published authors.',
+    summary:
+      'Offered as a separate secondary service alongside our core automation and web studio — helping authors present their book professionally, organize press materials, and coordinate launch outreach.',
+    problemsSolved: [
+      'Authors launching a book with no central press kit, reader landing page, or structured outreach plan.',
+      'Scattered email pitches to podcasts, reviewers, and literary newsletters without follow-up tracking.',
+      'Inconsistent announcement content across email lists and social video channels.',
+    ],
+    whatWeBuild: [
+      { name: 'Book launch landing pages', detail: 'Clear book synopsis, chapter excerpts, retailer links, and media enquiry routing.' },
+      { name: 'Digital press kits & pitch sheets', detail: 'Well-structured author bio, interview angles, and clean press imagery.' },
+      { name: 'Outreach tracker & email workflows', detail: 'Organized spreadsheets and polite follow-up schedules for media contacts.' },
+      { name: 'Reader email & video promo assets', detail: 'Launch countdown copy and short-form trailer storyboards for YouTube and Instagram.' },
+    ],
+    integrations: ['Email newsletter lists', 'Retailer & bookstore links', 'YouTube & Instagram promo cuts', 'Structured media outreach trackers'],
+    handoverRules: [
+      'We do not guarantee media placements, bestseller rankings, reviews, or book sales figures.',
+      'All interviews, rights agreements, and publisher communications remain author-led.',
+    ],
+    relatedCategory: 'Author Publicity',
+  },
+];

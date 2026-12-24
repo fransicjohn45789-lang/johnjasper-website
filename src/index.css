@@ -5,22 +5,24 @@
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-ink: #0B1117;
-  --color-slate-deep: #0F172A;
-  --color-slate-mid: #475569;
-  --color-canvas: #F8FAFC;
-  --color-line: #E2E8F0;
-  --color-accent: #1E3A8A;
-  --color-accent-bright: #1D4ED8;
-  --color-brass: #926F34;
+  --color-forest-deep: #0F3D25;
+  --color-forest: #14532D;
+  --color-forest-mid: #166534;
+  --color-forest-tint: #EFF4F1;
+  --color-charcoal: #171A18;
+  --color-charcoal-soft: #262B27;
+  --color-slate-copy: #4A524C;
+  --color-muted: #68706A;
+  --color-warm-white: #FAF9F6;
+  --color-border-warm: #E5E3DC;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: var(--color-slate-deep);
-    background-color: var(--color-canvas);
+    color: var(--color-charcoal);
+    background-color: var(--color-warm-white);
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -29,7 +31,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #1D4ED8;
+    outline: 2px solid #14532D;
     outline-offset: 2px;
   }
 
@@ -57,7 +59,6 @@
   font-family: var(--font-mono);
 }
 
-/* Crisp subtle scrollbars for interactive preview consoles */
 .thin-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -66,14 +67,13 @@
   background: transparent;
 }
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(15, 23, 42, 0.16);
+  background: rgba(23, 26, 24, 0.18);
   border-radius: 3px;
 }
 .thin-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(15, 23, 42, 0.28);
+  background: rgba(23, 26, 24, 0.32);
 }
 
-/* Smooth fade-in for route/tab switches */
 @keyframes settleIn {
   from {
     opacity: 0;

@@ -9,19 +9,19 @@ interface ConceptThumbnailProps {
 export function ConceptThumbnail({ concept }: ConceptThumbnailProps) {
   if (concept.imageKey) {
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F172A]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#171A18]">
         <ImageWithFallback
           src={ASSETS[concept.imageKey]}
           alt={`${concept.fictionalBrand} — ${concept.title}`}
           fallbackTitle={concept.fictionalBrand}
           className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
         <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
-          <span className="text-[12px] font-medium tracking-wide opacity-90">
+          <span className="text-[12px] font-medium opacity-95 truncate pr-2">
             {concept.fictionalBrand}
           </span>
-          <span className="font-mono-tech text-[11px] opacity-80 tabular-nums">
+          <span className="font-mono-tech text-[11px] opacity-85 tabular-nums shrink-0">
             {concept.orderNumber}
           </span>
         </div>
@@ -29,191 +29,150 @@ export function ConceptThumbnail({ concept }: ConceptThumbnailProps) {
     );
   }
 
-  // Bespoke crisp UI miniature thumbnails for software & automation concepts
-  switch (concept.demoType) {
-    case 'ai-receptionist':
+  // Distinct category-tailored UI miniature thumbnails
+  switch (concept.primaryCategory) {
+    case 'AI Agents & Receptionists':
       return (
-        <div className="aspect-[16/10] w-full bg-[#0B1117] text-white p-5 flex flex-col justify-between overflow-hidden">
-          <div className="flex items-center justify-between text-[11px] text-slate-400">
-            <span className="font-medium text-slate-200">{concept.fictionalBrand}</span>
-            <span className="font-mono-tech tabular-nums">{concept.orderNumber}</span>
+        <div className="aspect-[16/10] w-full bg-[#171A18] text-white p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[11px] text-white/60">
+            <span className="font-medium text-white truncate pr-2">{concept.fictionalBrand}</span>
+            <span className="font-mono-tech tabular-nums shrink-0">{concept.orderNumber}</span>
           </div>
-          <div className="space-y-2.5 my-2">
-            <div className="bg-white/10 rounded px-3 py-2 text-[11px] text-slate-200 max-w-[85%]">
-              &ldquo;Is 14 Linden Terrace still available for a Friday viewing?&rdquo;
+          <div className="space-y-2 my-2">
+            <div className="bg-white/10 rounded px-3 py-1.5 text-[11px] text-white/85 max-w-[85%] truncate">
+              {concept.demoConfig?.chatPrompts?.[0]?.customer || 'Incoming customer enquiry'}
             </div>
-            <div className="bg-[#1E3A8A]/80 rounded px-3 py-2 text-[11px] text-white ml-auto max-w-[85%]">
-              Available. Capturing timeframe &amp; routing slot options.
+            <div className="bg-[#14532D] rounded px-3 py-1.5 text-[11px] text-white ml-auto max-w-[85%] truncate">
+              {concept.demoConfig?.secondaryMetricValue || 'Human handover ready'}
             </div>
           </div>
-          <div className="flex items-center justify-between text-[10px] text-slate-400 border-t border-white/10 pt-2">
-            <span>Intent: Viewing Enquiry</span>
-            <span>Handover ready</span>
+          <div className="text-[10px] text-white/55 border-t border-white/10 pt-2">
+            {concept.industry} · Assistant flow
           </div>
         </div>
       );
 
-    case 'whatsapp-hub':
+    case 'Business Automation & CRM':
       return (
-        <div className="aspect-[16/10] w-full bg-[#F0FDF4] p-5 flex flex-col justify-between border-b border-[#DCFCE7] overflow-hidden">
-          <div className="flex items-center justify-between text-[11px] text-[#166534]">
-            <span className="font-semibold">{concept.fictionalBrand}</span>
-            <span className="font-mono-tech tabular-nums">{concept.orderNumber}</span>
+        <div className="aspect-[16/10] w-full bg-[#EFF4F1] p-5 flex flex-col justify-between border-b border-[#D4DFD8]">
+          <div className="flex items-center justify-between text-[11px] text-[#0F3D25]">
+            <span className="font-semibold truncate pr-2">{concept.fictionalBrand}</span>
+            <span className="font-mono-tech tabular-nums shrink-0">{concept.orderNumber}</span>
           </div>
-          <div className="space-y-2">
-            <div className="bg-white border border-[#BBF7D0] rounded px-3 py-1.5 text-[11px] text-[#0F172A] max-w-[88%]">
-              Floor plan &amp; guide price sent for Oakfield Mews.
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
-              <div className="bg-[#166534] text-white text-center text-[10px] font-medium py-1.5 rounded">
-                Thu 14:30
+          <div className="grid grid-cols-3 gap-1.5 my-2">
+            {['Intake', 'Process', 'Handover'].map((st, idx) => (
+              <div key={st} className="bg-white border border-[#D4DFD8] rounded p-2 text-center">
+                <div className="text-[9px] font-mono-tech text-[#68706A]">0{idx + 1}</div>
+                <div className="text-[10px] font-semibold text-[#171A18] mt-0.5">{st}</div>
               </div>
-              <div className="bg-white border border-[#86EFAC] text-[#166534] text-center text-[10px] font-medium py-1.5 rounded">
-                Fri 11:00
-              </div>
-            </div>
+            ))}
           </div>
-          <div className="text-[10px] text-[#166534]/80 border-t border-[#BBF7D0] pt-2">
-            Simulated WhatsApp Business flow
+          <div className="text-[10px] text-[#14532D] border-t border-[#D4DFD8] pt-2">
+            {concept.demoConfig?.primaryMetricValue || 'Connected workflow'}
           </div>
         </div>
       );
 
-    case 'crm-dashboard':
+    case 'Website Development':
       return (
-        <div className="aspect-[16/10] w-full bg-[#F8FAFC] p-5 flex flex-col justify-between border-b border-[#E2E8F0] overflow-hidden">
-          <div className="flex items-center justify-between text-[11px] text-[#0F172A]">
-            <span className="font-semibold">{concept.fictionalBrand}</span>
-            <span className="font-mono-tech text-[#64748B] tabular-nums">{concept.orderNumber}</span>
+        <div className="aspect-[16/10] w-full bg-[#FAF9F6] p-5 flex flex-col justify-between border-b border-[#E5E3DC]">
+          <div className="flex items-center justify-between text-[11px] text-[#171A18]">
+            <span className="font-semibold truncate pr-2">{concept.fictionalBrand}</span>
+            <span className="font-mono-tech text-[#68706A] tabular-nums shrink-0">{concept.orderNumber}</span>
+          </div>
+          <div className="bg-white border border-[#E5E3DC] rounded p-3 space-y-2">
+            <div className="flex gap-1.5">
+              {(concept.demoConfig?.navItems ?? ['Home', 'Services', 'Contact']).slice(0, 3).map((n) => (
+                <span key={n} className="text-[9px] text-[#68706A]">{n}</span>
+              ))}
+            </div>
+            <div className="h-2 bg-[#14532D]/80 rounded w-3/5" />
+            <div className="h-1.5 bg-[#E5E3DC] rounded w-4/5" />
+          </div>
+          <div className="text-[10px] text-[#68706A] border-t border-[#E5E3DC] pt-2">
+            {concept.industry} · Responsive website
+          </div>
+        </div>
+      );
+
+    case 'Shopify & Ecommerce':
+      return (
+        <div className="aspect-[16/10] w-full bg-white p-5 flex flex-col justify-between border-b border-[#E5E3DC]">
+          <div className="flex items-center justify-between text-[11px] text-[#0F3D25]">
+            <span className="font-semibold truncate pr-2">{concept.fictionalBrand}</span>
+            <span className="font-mono-tech text-[#68706A] tabular-nums shrink-0">{concept.orderNumber}</span>
           </div>
           <div className="grid grid-cols-3 gap-2 my-2">
-            {[
-              { col: 'Qualified', n: '3', bar: 'bg-[#1D4ED8]' },
-              { col: 'Viewing', n: '2', bar: 'bg-[#0F172A]' },
-              { col: 'Handover', n: '1', bar: 'bg-[#926F34]' },
-            ].map((item) => (
-              <div key={item.col} className="bg-white border border-[#E2E8F0] rounded p-2 space-y-2">
-                <div className="flex items-center justify-between text-[10px] text-[#475569]">
-                  <span>{item.col}</span>
-                  <span className="font-mono-tech tabular-nums">{item.n}</span>
-                </div>
-                <div className="h-1.5 rounded-sm bg-[#F1F5F9] overflow-hidden">
-                  <div className={`h-full w-3/4 ${item.bar}`} />
-                </div>
-                <div className="space-y-1">
-                  <div className="h-1.5 bg-[#E2E8F0] rounded w-full" />
-                  <div className="h-1.5 bg-[#F1F5F9] rounded w-2/3" />
-                </div>
+            {(concept.demoConfig?.products ?? []).slice(0, 3).map((p) => (
+              <div key={p.sku} className="bg-[#FAF9F6] border border-[#E5E3DC] rounded p-2">
+                <div className="h-6 bg-[#EFF4F1] rounded mb-1.5" />
+                <div className="text-[9px] font-medium text-[#171A18] truncate">{p.sku}</div>
+                <div className="text-[9px] font-mono-tech text-[#14532D]">${p.price}</div>
               </div>
             ))}
           </div>
-          <div className="text-[10px] text-[#64748B] border-t border-[#E2E8F0] pt-2">
-            Pipeline stages &amp; suppression rules
+          <div className="text-[10px] text-[#68706A] border-t border-[#E5E3DC] pt-2">
+            Shopify storefront &amp; email flow
           </div>
         </div>
       );
 
-    case 'viewing-scheduler':
+    case 'Social Media Automation':
       return (
-        <div className="aspect-[16/10] w-full bg-[#FFFFFF] p-5 flex flex-col justify-between border-b border-[#E2E8F0] overflow-hidden">
-          <div className="flex items-center justify-between text-[11px] text-[#0F172A]">
-            <span className="font-semibold">{concept.fictionalBrand}</span>
-            <span className="font-mono-tech text-[#64748B] tabular-nums">{concept.orderNumber}</span>
+        <div className="aspect-[16/10] w-full bg-[#F4F6F4] p-5 flex flex-col justify-between border-b border-[#D4DFD8]">
+          <div className="flex items-center justify-between text-[11px] text-[#0F3D25]">
+            <span className="font-semibold truncate pr-2">{concept.fictionalBrand}</span>
+            <span className="font-mono-tech tabular-nums shrink-0">{concept.orderNumber}</span>
           </div>
-          <div className="grid grid-cols-5 gap-1.5 my-2">
-            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day, idx) => (
-              <div key={day} className="space-y-1.5">
-                <div className="text-[10px] text-center text-[#64748B]">{day}</div>
-                <div
-                  className={`h-6 rounded text-[9px] flex items-center justify-center font-mono-tech tabular-nums ${
-                    idx === 1 || idx === 3
-                      ? 'bg-[#0F172A] text-white'
-                      : 'bg-[#F1F5F9] text-[#475569]'
-                  }`}
-                >
-                  {idx === 1 ? '10:30' : idx === 3 ? '14:00' : 'Open'}
-                </div>
-                <div
-                  className={`h-6 rounded text-[9px] flex items-center justify-center font-mono-tech tabular-nums ${
-                    idx === 2
-                      ? 'bg-[#1E3A8A] text-white'
-                      : 'bg-[#F8FAFC] text-[#94A3B8] border border-[#E2E8F0]'
-                  }`}
-                >
-                  {idx === 2 ? '16:00' : 'Buffer'}
-                </div>
+          <div className="grid grid-cols-2 gap-1.5 my-2">
+            {['Instagram', 'TikTok', 'Facebook', 'YouTube'].map((ch, i) => (
+              <div key={ch} className="bg-white border border-[#D4DFD8] rounded p-2">
+                <div className="text-[10px] font-semibold text-[#171A18]">{ch}</div>
+                <div className="text-[9px] text-[#14532D]">{i === 0 ? 'Approved' : 'In Review'}</div>
               </div>
             ))}
           </div>
-          <div className="text-[10px] text-[#64748B] border-t border-[#E2E8F0] pt-2">
-            Agent travel buffer &amp; reminder timeline
+          <div className="text-[10px] text-[#4A524C] border-t border-[#D4DFD8] pt-2">
+            Multi-platform review queue
           </div>
         </div>
       );
 
-    case 'social-publishing':
+    case 'AI Video':
       return (
-        <div className="aspect-[16/10] w-full bg-[#EEF2FF] p-5 flex flex-col justify-between border-b border-[#E0E7FF] overflow-hidden">
-          <div className="flex items-center justify-between text-[11px] text-[#312E81]">
-            <span className="font-semibold">{concept.fictionalBrand}</span>
-            <span className="font-mono-tech tabular-nums">{concept.orderNumber}</span>
+        <div className="aspect-[16/10] w-full bg-[#171A18] text-white p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between text-[11px] text-white/70">
+            <span className="font-semibold text-white truncate pr-2">{concept.fictionalBrand}</span>
+            <span className="font-mono-tech tabular-nums shrink-0">{concept.orderNumber}</span>
           </div>
-          <div className="grid grid-cols-2 gap-2 my-2">
-            {['Instagram Reel', 'TikTok Script', 'Facebook Post', 'YouTube Short'].map((ch, i) => (
-              <div key={ch} className="bg-white border border-[#C7D2FE] rounded p-2">
-                <div className="text-[10px] font-semibold text-[#1E1B4B]">{ch}</div>
-                <div className="text-[9px] text-[#4338CA] mt-0.5">
-                  {i < 2 ? 'Approved' : 'Needs Review'}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="text-[10px] text-[#4338CA]/80 border-t border-[#C7D2FE] pt-2">
-            Multi-channel draft &amp; approval workflow
-          </div>
-        </div>
-      );
-
-    case 'investor-qualification':
-      return (
-        <div className="aspect-[16/10] w-full bg-[#0F172A] text-white p-5 flex flex-col justify-between overflow-hidden">
-          <div className="flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-white">{concept.fictionalBrand}</span>
-            <span className="font-mono-tech text-slate-400 tabular-nums">{concept.orderNumber}</span>
-          </div>
-          <div className="space-y-2 border border-white/10 bg-white/5 rounded p-3">
-            <div className="flex justify-between text-[10px]">
-              <span className="text-slate-400">Mandate</span>
-              <span className="text-slate-100">Multi-Family</span>
+          <div className="space-y-1.5">
+            <div className="h-1 bg-white/20 rounded overflow-hidden">
+              <div className="h-full w-2/3 bg-emerald-400" />
             </div>
-            <div className="flex justify-between text-[10px]">
-              <span className="text-slate-400">Capital Band</span>
-              <span className="font-mono-tech text-slate-100 tabular-nums">$1.5M – $3.0M</span>
-            </div>
-            <div className="flex justify-between text-[10px]">
-              <span className="text-slate-400">Tax / Finance</span>
-              <span className="text-amber-300">Human Advisor</span>
+            <div className="text-[11px] text-white/80">
+              {concept.demoConfig?.primaryMetricValue || 'Storyboard'} · 16:9 &amp; 9:16 cuts
             </div>
           </div>
-          <div className="text-[10px] text-slate-400 border-t border-white/10 pt-2">
-            Acquisition brief &amp; handover rules
+          <div className="text-[10px] text-white/55 border-t border-white/10 pt-2">
+            Video production storyboard
           </div>
         </div>
       );
 
     default:
+      // Real Estate software-only concepts (no imageKey)
       return (
-        <div className="aspect-[16/10] w-full bg-[#F1F5F9] p-5 flex flex-col justify-between border-b border-[#E2E8F0]">
-          <div className="flex items-center justify-between text-[11px] text-[#0F172A]">
-            <span className="font-semibold">{concept.fictionalBrand}</span>
-            <span className="font-mono-tech text-[#64748B] tabular-nums">{concept.orderNumber}</span>
+        <div className="aspect-[16/10] w-full bg-[#EFF4F1] p-5 flex flex-col justify-between border-b border-[#D4DFD8]">
+          <div className="flex items-center justify-between text-[11px] text-[#0F3D25]">
+            <span className="font-semibold truncate pr-2">{concept.fictionalBrand}</span>
+            <span className="font-mono-tech tabular-nums shrink-0">{concept.orderNumber}</span>
           </div>
-          <div className="space-y-1.5">
-            <div className="text-[14px] font-semibold text-[#0F172A]">{concept.industry}</div>
-            <p className="text-[11px] text-[#475569] line-clamp-2">{concept.subtitle}</p>
+          <div className="bg-white border border-[#D4DFD8] rounded p-3 space-y-1.5">
+            <div className="text-[11px] font-semibold text-[#171A18]">{concept.realEstateGroup || concept.industry}</div>
+            <div className="text-[10px] text-[#4A524C] line-clamp-2">{concept.subtitle}</div>
           </div>
-          <div className="text-[10px] text-[#64748B] border-t border-[#CBD5E1] pt-2">
-            Interactive workflow prototype
+          <div className="text-[10px] text-[#14532D] border-t border-[#D4DFD8] pt-2">
+            Interactive real estate system
           </div>
         </div>
       );

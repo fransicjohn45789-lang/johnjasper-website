@@ -12,31 +12,30 @@ export function ConceptCard({ concept, onOpen }: ConceptCardProps) {
     <button
       type="button"
       onClick={() => onOpen(concept.slug)}
-      className="group text-left bg-white border border-[#E2E8F0] rounded-xl overflow-hidden hover:border-[#0F172A]/40 transition-colors flex flex-col h-full cursor-pointer"
+      className="group text-left bg-white border border-[#E5E3DC] rounded-xl overflow-hidden hover:border-[#14532D] transition-colors flex flex-col h-full cursor-pointer"
     >
       <ConceptThumbnail concept={concept} />
 
       <div className="p-5 flex-1 flex flex-col justify-between gap-4">
         <div className="space-y-2">
-          {/* Quiet unboxed metadata line — zero pills */}
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#64748B]">
-            <span>{concept.industry}</span>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[#68706A]">
+            <span>{concept.primaryCategory}</span>
             <span aria-hidden="true">·</span>
             <span>{concept.label}</span>
           </div>
 
-          <h3 className="text-[17px] font-semibold text-[#0F172A] leading-snug group-hover:text-[#1E3A8A] transition-colors">
+          <h3 className="text-[16px] font-semibold text-[#171A18] leading-snug group-hover:text-[#14532D] transition-colors">
             {concept.title}
           </h3>
 
-          <p className="text-[14px] text-[#475569] leading-relaxed">
+          <p className="text-[13px] text-[#4A524C] leading-relaxed">
             {concept.subtitle}
           </p>
         </div>
 
-        <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between text-[13px] font-medium text-[#0F172A]">
-          <span>Open interactive concept</span>
-          <ArrowUpRight className="w-4 h-4 text-[#64748B] group-hover:text-[#1E3A8A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+        <div className="pt-3 border-t border-[#E5E3DC]/70 flex items-center justify-between text-[13px] font-medium text-[#171A18]">
+          <span>Open concept preview</span>
+          <ArrowUpRight className="w-4 h-4 text-[#68706A] group-hover:text-[#14532D] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </div>
       </div>
     </button>
