@@ -1,233 +1,212 @@
 import { useState } from 'react';
-import { Check, Copy, Mail, Send } from 'lucide-react';
+import { Check, Copy, Mail } from 'lucide-react';
 import { SERVICE_EMAIL, WEB_EMAIL } from '../data/assets';
 
 export function ContactPage() {
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
-  const [focus, setFocus] = useState('AI Automation & Workflows');
+  const [focus, setFocus] = useState('WhatsApp Automation');
   const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
-  const [prepared, setPrepared] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<'service' | 'web' | 'draft' | null>(null);
+  const [draftPrepared, setDraftPrepared] = useState(false);
 
   const isWebFocus =
     focus.includes('Website') ||
-    focus.includes('Shopify') ||
-    focus.includes('Author Publicity');
-  const targetEmail = isWebFocus ? WEB_EMAIL : SERVICE_EMAIL;
+    focus.includes('Shopify');
 
-  const briefBody = `Name: ${name || '(Not provided)'}\nEmail: ${email || '(Not provided)'}\nBusiness: ${company || '(Not provided)'}\nFocus: ${focus}\n\nProject details:\n${message || '(No details added)'}`;
-  const mailtoHref = `mailto:${targetEmail}?subject=${encodeURIComponent(
-    `Project Enquiry — ${focus}`
-  )}&body=${encodeURIComponent(briefBody)}`;
+  const activeEmail = isWebFocus ? WEB_EMAIL : SERVICE_EMAIL;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const subjectText = `Project enquiry: ${focus}${company ? ` — ${company}` : ''}`;
+  const bodyText = `Hello JOHN JASPER,\n\nName: ${name || '[Your name]'}\nBusiness: ${company || '[Your business]'}\nArea of interest: ${focus}\n\nProject details:\n${message || '[Briefly describe what you want to improve, current tools, and timeline]'}\n`;
+
+  const mailtoUrl = `mailto:${activeEmail}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+
+  const handlePrepareEmail = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !email.includes('@')) {
-      setError('Please enter your name and a valid email address.');
-      return;
-    }
-    setError('');
-    setPrepared(true);
+    setDraftPrepared(true);
+    window.location.href = mailtoUrl;
   };
 
-  const handleCopyBrief = async () => {
+  const copyText = async (value: string, key: 'service' | 'web' | 'draft') => {
     try {
-      await navigator.clipboard.writeText(
-        `To: ${targetEmail}\nSubject: Project Enquiry — ${focus}\n\n${briefBody}`
-      );
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      window.setTimeout(() => setCopiedKey(null), 2200);
     } catch {
-      setCopied(false);
+      // Clipboard blocked in restricted browser contexts.
     }
   };
 
   return (
-    <div className="animate-settle">
-      <section className="bg-white border-b border-[#E5E3DC]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-14 lg:py-16 space-y-4">
-          <div className="text-[13px] font-medium text-[#14532D]">Contact</div>
-          <h1 className="text-[clamp(2rem,3.4vw,3rem)] font-bold tracking-tight text-[#171A18]">
-            Discuss your project
+    <div className="animate-settle bg-[#FAFAF7]">
+      <section className="max-w-[1160px] mx-auto px-5 sm:px-8 pt-14 pb-20">
+        <div className="max-w-3xl space-y-4 mb-12">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+            Contact
+          </div>
+          <h1 className="text-[34px] sm:text-[44px] font-extrabold tracking-[-0.025em] leading-[1.1] text-[#202723]">
+            Discuss your next project by email.
           </h1>
-          <p className="text-[16px] text-[#4A524C] leading-relaxed max-w-2xl">
-            All project enquiries are handled strictly by email. Prepare a brief below or email the
-            relevant address directly.
+          <p className="text-[16px] text-[#4A544E] leading-relaxed">
+            Use either approved email address below, or fill in the brief composer to open a
+            ready-to-send draft in your own email application.
           </p>
         </div>
-      </section>
 
-      <section className="bg-[#FAF9F6]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              className="bg-white border border-[#E5E3DC] rounded-xl p-6 sm:p-8 space-y-5"
-              noValidate
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="contact-name" className="text-[13px] font-medium text-[#171A18] block mb-1.5">
-                    Your name *
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Morgan"
-                    className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF9F6] border border-[#D4DFD8] rounded-md focus:bg-white focus:border-[#14532D]"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="contact-email" className="text-[13px] font-medium text-[#171A18] block mb-1.5">
-                    Email address *
-                  </label>
-                  <input
-                    id="contact-email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@example.com"
-                    className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF9F6] border border-[#D4DFD8] rounded-md focus:bg-white focus:border-[#14532D]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <label htmlFor="contact-company" className="text-[13px] font-medium text-[#171A18] block mb-1.5">
-                    Business name
-                  </label>
-                  <input
-                    id="contact-company"
-                    type="text"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Optional"
-                    className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF9F6] border border-[#D4DFD8] rounded-md focus:bg-white focus:border-[#14532D]"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="contact-focus" className="text-[13px] font-medium text-[#171A18] block mb-1.5">
-                    Project focus
-                  </label>
-                  <select
-                    id="contact-focus"
-                    value={focus}
-                    onChange={(e) => setFocus(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF9F6] border border-[#D4DFD8] rounded-md focus:bg-white focus:border-[#14532D]"
-                  >
-                    <option>AI Automation &amp; Workflows</option>
-                    <option>AI Receptionist / Voice &amp; Messaging</option>
-                    <option>CRM &amp; Automated Follow-Up</option>
-                    <option>Real Estate Websites &amp; Automation</option>
-                    <option>Social Media Automation &amp; AI Video</option>
-                    <option>Website Development &amp; Redesign</option>
-                    <option>Shopify Development &amp; Ecommerce</option>
-                    <option>Author Publicity (Secondary Service)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="contact-message" className="text-[13px] font-medium text-[#171A18] block mb-1.5">
-                  Project summary
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          {/* Email composer */}
+          <form
+            onSubmit={handlePrepareEmail}
+            className="lg:col-span-7 bg-white border border-[#E2E5E1] rounded-2xl p-6 sm:p-8 space-y-5"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label htmlFor="contact-name" className="text-[13px] font-semibold text-[#202723]">
+                  Your name
                 </label>
-                <textarea
-                  id="contact-message"
-                  rows={5}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Outline your current enquiry or operational process and what you would like to improve."
-                  className="w-full px-3.5 py-2.5 text-[14px] bg-[#FAF9F6] border border-[#D4DFD8] rounded-md focus:bg-white focus:border-[#14532D]"
+                <input
+                  id="contact-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Alex Carter"
+                  className="w-full px-3.5 py-2.5 text-[14px] rounded-md border border-[#E2E5E1] bg-[#FAFAF7] text-[#202723] focus:border-[#154B35] focus:outline-none"
                 />
               </div>
+              <div className="space-y-1.5">
+                <label htmlFor="contact-company" className="text-[13px] font-semibold text-[#202723]">
+                  Business name
+                </label>
+                <input
+                  id="contact-company"
+                  type="text"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  placeholder="Company or clinic name"
+                  className="w-full px-3.5 py-2.5 text-[14px] rounded-md border border-[#E2E5E1] bg-[#FAFAF7] text-[#202723] focus:border-[#154B35] focus:outline-none"
+                />
+              </div>
+            </div>
 
-              {error && (
-                <p className="text-[13px] text-red-700 font-medium" role="alert">
-                  {error}
-                </p>
-              )}
+            <div className="space-y-1.5">
+              <label htmlFor="contact-focus" className="text-[13px] font-semibold text-[#202723]">
+                Project focus
+              </label>
+              <select
+                id="contact-focus"
+                value={focus}
+                onChange={(e) => setFocus(e.target.value)}
+                className="w-full px-3.5 py-2.5 text-[14px] rounded-md border border-[#E2E5E1] bg-[#FAFAF7] text-[#202723] focus:border-[#154B35] focus:outline-none cursor-pointer"
+              >
+                <option>WhatsApp Automation</option>
+                <option>AI Receptionist &amp; Voice Automation</option>
+                <option>Custom AI Agents &amp; Assistants</option>
+                <option>n8n &amp; Business Workflow Automation</option>
+                <option>Social Media Automation</option>
+                <option>Website Development or Redesign</option>
+                <option>Shopify Store &amp; Ecommerce Automation</option>
+                <option>AI Video Production</option>
+                <option>Real Estate Websites &amp; Automation</option>
+              </select>
+            </div>
 
+            <div className="space-y-1.5">
+              <label htmlFor="contact-message" className="text-[13px] font-semibold text-[#202723]">
+                Short overview of what you want to build or fix
+              </label>
+              <textarea
+                id="contact-message"
+                rows={5}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="Tell us the main task slowing your team down, the tools you already use, and when you hope to start."
+                className="w-full px-3.5 py-2.5 text-[14px] rounded-md border border-[#E2E5E1] bg-[#FAFAF7] text-[#202723] focus:border-[#154B35] focus:outline-none resize-y"
+              />
+            </div>
+
+            <div className="text-[12.5px] text-[#4A544E] bg-[#EDF3EF] border border-[#D4E2D9] rounded-md px-3.5 py-2.5">
+              This form prepares a real email draft addressed to{' '}
+              <strong className="text-[#103C2B]">{activeEmail}</strong>. Nothing is submitted
+              automatically — please review and send the email from your own email app.
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-3 bg-[#14532D] text-white text-[14px] font-semibold rounded-md hover:bg-[#0F3D25] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#154B35] hover:bg-[#103C2B] text-[#FAFAF7] text-[14px] font-semibold rounded-md transition-colors cursor-pointer"
               >
-                <Send className="w-4 h-4" />
-                Prepare Email Brief
+                <Mail className="w-4 h-4" />
+                Prepare Email Draft
               </button>
 
-              {prepared && (
-                <div className="p-5 bg-[#EFF4F1] border border-[#D4DFD8] rounded-lg space-y-4">
-                  <div className="text-[14px] font-semibold text-[#0F3D25]">
-                    Brief addressed to {targetEmail}
-                  </div>
-                  <p className="text-[13px] text-[#4A524C]">
-                    Click below to open this pre-filled brief in your email application, or copy the
-                    text to send manually.
-                  </p>
-                  <div className="flex flex-wrap gap-3">
-                    <a
-                      href={mailtoHref}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#14532D] text-white text-[13px] font-semibold rounded-md hover:bg-[#0F3D25]"
-                    >
-                      <Mail className="w-4 h-4" />
-                      Open Email Client
-                    </a>
-                    <button
-                      type="button"
-                      onClick={handleCopyBrief}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 bg-white border border-[#D4DFD8] text-[#171A18] text-[13px] font-medium rounded-md hover:bg-[#FAF9F6] cursor-pointer"
-                    >
-                      {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                      {copied ? 'Copied Brief' : 'Copy Brief Text'}
-                    </button>
-                  </div>
-                </div>
-              )}
-            </form>
-          </div>
+              <button
+                type="button"
+                onClick={() => copyText(`To: ${activeEmail}\nSubject: ${subjectText}\n\n${bodyText}`, 'draft')}
+                className="inline-flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-[#EDF3EF] text-[#202723] border border-[#E2E5E1] text-[14px] font-medium rounded-md transition-colors cursor-pointer"
+              >
+                {copiedKey === 'draft' ? <Check className="w-4 h-4 text-[#154B35]" /> : <Copy className="w-4 h-4" />}
+                {copiedKey === 'draft' ? 'Draft copied' : 'Copy email brief'}
+              </button>
+            </div>
 
-          <div className="lg:col-span-5 space-y-5">
-            <div className="bg-white border border-[#E5E3DC] rounded-xl p-6 space-y-2.5">
-              <div className="text-[12px] font-medium text-[#68706A]">
-                AI Automation, Workflows, CRM &amp; Real Estate
+            {draftPrepared && (
+              <p className="text-[13px] text-[#154B35] pt-1">
+                Your email app should now open with this draft ready to review. Remember to press
+                Send inside your email client, or copy the brief above and paste it manually.
+              </p>
+            )}
+          </form>
+
+          {/* Direct approved emails */}
+          <aside className="lg:col-span-5 space-y-5">
+            <div className="bg-white border border-[#E2E5E1] rounded-2xl p-6 space-y-3">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+                AI Automation, Workflows &amp; Systems
               </div>
               <a
                 href={`mailto:${SERVICE_EMAIL}`}
-                className="text-[17px] font-semibold text-[#14532D] hover:text-[#171A18] underline underline-offset-4 break-all block"
+                className="block text-[17px] font-bold text-[#202723] underline underline-offset-4 decoration-[#154B35]/40 hover:text-[#154B35] break-all"
               >
                 {SERVICE_EMAIL}
               </a>
+              <p className="text-[13.5px] text-[#4A544E] leading-relaxed">
+                WhatsApp automation, AI receptionists, custom agents, n8n workflows, CRM systems,
+                social automation, AI video, and real estate automation.
+              </p>
+              <button
+                type="button"
+                onClick={() => copyText(SERVICE_EMAIL, 'service')}
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#154B35] hover:underline cursor-pointer pt-1"
+              >
+                {copiedKey === 'service' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                {copiedKey === 'service' ? 'Copied' : 'Copy email address'}
+              </button>
             </div>
 
-            <div className="bg-white border border-[#E5E3DC] rounded-xl p-6 space-y-2.5">
-              <div className="text-[12px] font-medium text-[#68706A]">
-                Websites, Shopify, Ecommerce &amp; Author Publicity
+            <div className="bg-white border border-[#E2E5E1] rounded-2xl p-6 space-y-3">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+                Websites &amp; Shopify
               </div>
               <a
                 href={`mailto:${WEB_EMAIL}`}
-                className="text-[17px] font-semibold text-[#14532D] hover:text-[#171A18] underline underline-offset-4 break-all block"
+                className="block text-[17px] font-bold text-[#202723] underline underline-offset-4 decoration-[#154B35]/40 hover:text-[#154B35] break-all"
               >
                 {WEB_EMAIL}
               </a>
-            </div>
-
-            <div className="bg-white border border-[#E5E3DC] rounded-xl p-6 space-y-2">
-              <div className="text-[14px] font-semibold text-[#171A18]">How enquiries work</div>
-              <p className="text-[14px] text-[#4A524C] leading-relaxed">
-                We communicate strictly by email and follow a clear written-scope process covering
-                deliverables, testing, handover notes, and agreed support. No free work or
-                guaranteed outcomes are offered.
+              <p className="text-[13.5px] text-[#4A544E] leading-relaxed">
+                Business websites, redesigns, WordPress, Elementor, Wix, landing pages, Shopify
+                storefronts, migrations, and ecommerce automation.
               </p>
+              <button
+                type="button"
+                onClick={() => copyText(WEB_EMAIL, 'web')}
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#154B35] hover:underline cursor-pointer pt-1"
+              >
+                {copiedKey === 'web' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                {copiedKey === 'web' ? 'Copied' : 'Copy email address'}
+              </button>
             </div>
-          </div>
+          </aside>
         </div>
       </section>
     </div>

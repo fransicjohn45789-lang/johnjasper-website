@@ -1,18 +1,39 @@
 import { useState } from 'react';
-import { ArrowRight, ChevronDown, Mail } from 'lucide-react';
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Copy,
+  Film,
+  Mail,
+  MessageSquare,
+  PhoneCall,
+  Share2,
+  ShieldCheck,
+  ShoppingBag,
+  Workflow,
+  Globe,
+  Bot,
+} from 'lucide-react';
 import type { PageRoute } from '../types/site';
 import {
   ASSETS,
+  BRAND_NAME,
   BRAND_SERVICE_LINE,
   SERVICE_EMAIL,
+  SITE_URL,
   WEB_EMAIL,
 } from '../data/assets';
-import { SERVICES_LIST } from '../data/servicesData';
+import {
+  ADDITIONAL_HOME_CONCEPTS,
+  PLAYABLE_VIDEO_PROJECTS,
+  PORTFOLIO_CONCEPTS,
+  TECHNICAL_SCREENSHOT_PROJECTS,
+} from '../data/portfolioData';
 import { INDUSTRIES } from '../data/industriesData';
-import { FEATURED_HOME_CONCEPTS, PORTFOLIO_CONCEPTS } from '../data/portfolioData';
-import { ImageWithFallback } from '../components/ImageWithFallback';
-import { BusinessAutomationFlow } from '../components/BusinessAutomationFlow';
 import { ConceptCard } from '../components/ConceptCard';
+import { NativeVideoPlayer } from '../components/NativeVideoPlayer';
+import { ImageWithFallback } from '../components/ImageWithFallback';
 
 interface HomePageProps {
   onNavigate: (route: PageRoute) => void;
@@ -22,401 +43,580 @@ interface HomePageProps {
 
 const PROBLEMS = [
   {
-    index: '01',
-    title: 'Slow replies cost real enquiries',
-    detail:
-      'Prospective customers move on when messages sit unanswered between appointments, store hours, or team meetings.',
+    title: 'Slow replies to everyday enquiries',
+    detail: 'Prospective customers reach out across WhatsApp, email, web forms, and phone lines while your team is busy serving existing clients.',
   },
   {
-    index: '02',
-    title: 'Manual copy-paste slows your team down',
-    detail:
-      'Re-typing web forms into spreadsheets, emails, calendars, and CRM records creates errors and wasted hours every week.',
+    title: 'Manual copy and paste across tools',
+    detail: 'Staff lose hours copying contact details, booking requests, and order updates between spreadsheets, calendars, and CRM records.',
   },
   {
-    index: '03',
-    title: 'Disconnected websites and follow-up',
-    detail:
-      'Even a good-looking website or Shopify store loses momentum when enquiries, reminders, and post-purchase messages are not connected.',
+    title: 'Disconnected websites and follow ups',
+    detail: 'Outdated pages hide key information and send enquiries into unmonitored inboxes without clear reminders or handover.',
   },
   {
-    index: '04',
-    title: 'Inconsistent content and visibility',
-    detail:
-      'Teams struggle to turn real business updates, listings, or products into steady content across TikTok, Instagram, Facebook, and YouTube.',
+    title: 'Inconsistent content and customer updates',
+    detail: 'Weekly updates stall because adapting posts, booking reminders, and post-purchase messages manually takes too much time.',
   },
 ];
 
 const DELIVERY_STEPS = [
-  { num: '01', title: 'Discovery & Written Scope', detail: 'We review your current enquiry process, agree exact deliverables, and document clear boundaries before work starts.' },
-  { num: '02', title: 'System Design & Build', detail: 'Websites, Shopify stores, AI assistants, and automation workflows are built around the tools your team actually uses.' },
-  { num: '03', title: 'Testing & Safety Checks', detail: 'Every form, routing path, reminder, email link, and human handover boundary is tested thoroughly on sample scenarios.' },
-  { num: '04', title: 'Handover & Documentation', detail: 'Delivered with plain-English operating notes, workflow diagrams, and agreed ongoing support terms.' },
+  { step: '01', title: 'Understand the business', detail: 'Clarify your goals, main customer enquiry channels, and the repetitive work slowing your team down.' },
+  { step: '02', title: 'Map the existing system', detail: 'Document current tools, spreadsheets, forms, calendars, and exact moments where human judgment is required.' },
+  { step: '03', title: 'Agree on project requirements and paid phases', detail: 'Confirm written scope, deliverables, milestones, and fees before build work begins.' },
+  { step: '04', title: 'Build the solution', detail: 'Configure workflows, websites, Shopify improvements, or assistants using approved integrations.' },
+  { step: '05', title: 'Test the solution', detail: 'Check edge cases, error paths, mobile layouts, and human handover rules on representative test data.' },
+  { step: '06', title: 'Deliver documentation', detail: 'Provide clear plain-English notes showing how everything connects and how staff manage daily tasks.' },
+  { step: '07', title: 'Provide agreed support', detail: 'Stay available for updates, adjustments, or troubleshooting under the support scope agreed at handover.' },
 ];
 
 const FAQS = [
   {
-    q: 'Are the portfolio projects real client websites?',
-    a: 'No. Every portfolio demonstration shown on this site is an independent concept build created using fictional business names and sample data. We never invent client testimonials, sales figures, or completed client claims.',
+    q: 'What services are available?',
+    a: 'We build WhatsApp automation, AI receptionists and voice agents, custom AI agents, n8n workflow automation, CRM and email follow-up systems, social media automation, business websites, Shopify stores and ecommerce automation, AI video concepts, and dedicated real estate solutions.',
   },
   {
-    q: 'How do I start a project enquiry?',
-    a: 'Send a short overview of your business and what you want to improve by email. Use johnjasperservice@gmail.com for AI automation, receptionists, CRM, workflows, and real estate systems, or johnjasperweb@gmail.com for websites, Shopify stores, and author publicity.',
+    q: 'How does WhatsApp automation work?',
+    a: 'Using authorized WhatsApp Business integrations, incoming customer messages enter an automated workflow that filters the request, checks conversation memory or database records, prepares an approved response, updates your CRM or calendar, and hands complex issues directly to your team.',
   },
   {
-    q: 'Do you offer free consultations or guaranteed results?',
-    a: 'No. We do not offer free work, free consultations, or guaranteed revenue, press, or ranking outcomes. Projects begin with an honest written scope covering realistic deliverables and responsibilities.',
+    q: 'Can AI assistants process voice notes and images?',
+    a: 'Yes. As illustrated in our WhatsApp AI Multimodal Support Agent n8n workflow screenshot, incoming voice notes can be transcribed and answered by text or generated audio, and attached images such as product photos or receipts can be inspected via vision analysis with conditional routing.',
   },
   {
-    q: 'What happens with sensitive customer conversations?',
-    a: 'Automation handles repetitive intake, scheduling, and verified information. Price negotiations, legal contracts, clinical or veterinary questions, refunds, and financial discussions always hand over directly to your human team.',
+    q: 'Can you build AI receptionists?',
+    a: 'Yes. We design call, web, and messaging reception workflows that greet visitors, answer approved common questions, capture enquiry details, check calendar availability, and escalate urgent or sensitive requests straight to human staff.',
   },
   {
-    q: 'Is Author Publicity one of your main services?',
-    a: 'Our primary focus is AI automation, workflows, websites, Shopify stores, and video systems. Author publicity is offered separately as a secondary service for independent and published authors.',
+    q: 'Can you repair existing n8n workflows?',
+    a: 'Yes. We review existing n8n pipelines to locate broken nodes, credential issues, fragile branching, missing error handling, and lost context, then document clean fixes.',
+  },
+  {
+    q: 'Can you automate social media posting?',
+    a: 'Yes. We build multi-platform draft adaptation, scheduling, and approval workflows for TikTok, Instagram, Facebook, YouTube, LinkedIn, and X using approved integrations. We do not guarantee viral content, unrestricted automated posting, or guaranteed engagement.',
+  },
+  {
+    q: 'Can you connect websites to CRM systems?',
+    a: 'Yes. Forms, booking requests, and website chat assistants can be linked directly to CRM pipelines, email acknowledgements, spreadsheets, databases, and internal team alerts.',
+  },
+  {
+    q: 'Can you automate Shopify stores?',
+    a: 'Yes. Alongside Shopify store development, redesigns, and migrations, we automate order notifications, low-stock alerts, post-purchase email marketing, WhatsApp ecommerce updates, and routine order-status support.',
+  },
+  {
+    q: 'Do you provide real estate automation?',
+    a: 'Yes. Real estate is a dedicated industry section covering property listing websites, AI receptionists, WhatsApp viewing booking, CRM pipelines, property matching, rental management, and property marketing workflows.',
+  },
+  {
+    q: 'Can you create AI video advertisements?',
+    a: 'Yes. We structure short-form promotional advertisements, product demos, explainer scripts, and spokesperson concepts sized cleanly for websites, YouTube, TikTok, Instagram Reels, and Facebook. Storyboards on this site are clearly labeled where final rendered MP4 files are pending.',
+  },
+  {
+    q: 'What do the portfolio demonstrations represent?',
+    a: 'Every item is labeled honestly. Uploaded n8n screenshots are technical architecture demonstrations (with private host URLs redacted). The two playable MP4 videos are educational technical references flagged for ownership confirmation prior to public marketing use. Remaining items are original concept builds or video storyboards.',
+  },
+  {
+    q: 'How are projects priced?',
+    a: 'Projects are quoted clearly in writing based on workflow complexity, number of connected tools, and page scope. Work proceeds in agreed paid phases. We do not offer free mockups, free reviews, or free project builds.',
+  },
+  {
+    q: 'Who owns the completed systems?',
+    a: 'Upon completion and full payment of agreed phases, clients retain ownership and control of the custom websites, workflows, and documentation delivered for their own accounts.',
+  },
+  {
+    q: 'What happens when AI cannot answer a customer?',
+    a: 'Every workflow includes explicit boundary rules. Complaints, refunds, clinical questions, legal discussions, pricing negotiations, or out-of-scope enquiries halt automated replies and notify a human team member.',
+  },
+  {
+    q: 'Is support available after delivery?',
+    a: 'Yes. Ongoing adjustments, troubleshooting, and agreed maintenance support can be arranged following documented handover.',
   },
 ];
 
 export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageProps) {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const coreServices = SERVICES_LIST.filter((s) => !s.secondary);
-  const secondaryService = SERVICES_LIST.find((s) => s.secondary);
+  const [copiedEmail, setCopiedEmail] = useState<'service' | 'web' | null>(null);
+
+  const handleCopy = async (email: string, key: 'service' | 'web') => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopiedEmail(key);
+      window.setTimeout(() => setCopiedEmail(null), 2000);
+    } catch {
+      // Clipboard unavailable in restricted contexts.
+    }
+  };
 
   return (
-    <div className="animate-settle">
-      {/* 1. PROFESSIONAL HERO */}
-      <section className="bg-[#FAF9F6] border-b border-[#E5E3DC]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-              <div className="text-[13px] font-medium text-[#14532D]">
-                {BRAND_SERVICE_LINE}
-              </div>
-
-              <h1 className="text-[clamp(2.2rem,3.8vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-[#171A18]">
-                Less manual work. Faster replies. More business opportunities.
-              </h1>
-
-              <p className="text-[16px] sm:text-[17px] leading-relaxed text-[#4A524C] max-w-[54ch]">
-                We build AI agents, automated workflows, connected websites and ecommerce systems
-                that help businesses save time and manage customer enquiries more effectively.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-[14px] font-semibold bg-[#14532D] text-white hover:bg-[#0F3D25] rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  Discuss Your Project
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('portfolio')}
-                  className="inline-flex items-center px-5 py-3 text-[14px] font-medium text-[#171A18] bg-white border border-[#D4DFD8] hover:border-[#14532D] rounded-md transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  Explore Our Work
-                </button>
-              </div>
+    <div className="animate-settle bg-[#FAFAF7] text-[#202723]">
+      {/* 2. MAIN HERO */}
+      <section className="max-w-[1280px] mx-auto px-5 sm:px-8 pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <p className="text-[12.5px] font-semibold tracking-[0.06em] uppercase text-[#154B35]">
+              {BRAND_SERVICE_LINE}
+            </p>
+            <h1 className="text-[36px] sm:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#202723]">
+              We build intelligent systems that make your business work better.
+            </h1>
+            <p className="text-[17px] leading-relaxed text-[#4A544E] max-w-xl">
+              From WhatsApp automation and AI receptionists to connected websites, Shopify stores
+              and automated marketing systems, we build practical solutions around your business
+              needs.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-[#154B35] hover:bg-[#103C2B] text-[#FAFAF7] text-[14.5px] font-semibold rounded-md transition-colors cursor-pointer"
+              >
+                Discuss Your Project
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('portfolio')}
+                className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-[#EDF3EF] text-[#202723] border border-[#E2E5E1] text-[14.5px] font-semibold rounded-md transition-colors cursor-pointer"
+              >
+                Explore Our Work
+              </button>
             </div>
+          </div>
 
-            <div className="lg:col-span-6">
-              <div className="h-full min-h-[300px] aspect-[16/10] lg:aspect-auto rounded-xl overflow-hidden bg-[#171A18]">
-                <ImageWithFallback
-                  src={ASSETS.heroBusinessAutomation}
-                  alt="Calm modern studio workspace displaying connected dark green business automation workflows and customer systems"
-                  fallbackTitle="Connected Business Systems"
-                />
-              </div>
+          <div className="lg:col-span-6">
+            <div className="rounded-2xl overflow-hidden border border-[#E2E5E1] bg-white shadow-sm aspect-[16/10]">
+              <ImageWithFallback
+                src={ASSETS.heroBusinessAutomation}
+                alt="Connected business automation workspace combining customer enquiries, workflows, and AI assistants"
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. COMMON BUSINESS PROBLEMS */}
-      <section className="bg-white border-b border-[#E5E3DC]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20 space-y-10">
-          <div className="max-w-2xl space-y-2.5">
-            <div className="text-[13px] font-medium text-[#14532D]">Common Business Problems</div>
-            <h2 className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-bold tracking-tight text-[#171A18]">
-              Where practical automation and clearer websites actually help
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {PROBLEMS.map((p) => (
-              <div key={p.index} className="space-y-2.5 pt-5 border-t border-[#E5E3DC]">
-                <div className="font-mono-tech text-[12px] text-[#14532D]">{p.index}</div>
-                <h3 className="text-[17px] font-semibold text-[#171A18] leading-snug">{p.title}</h3>
-                <p className="text-[14px] text-[#4A524C] leading-relaxed">{p.detail}</p>
-              </div>
-            ))}
+      {/* 3. SERVICE STRIP */}
+      <section className="bg-[#154B35] text-[#FAFAF7] border-y border-[#103C2B]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-5 flex flex-wrap items-center justify-between gap-4">
+          <span className="text-[13px] font-semibold tracking-[0.04em] text-[#EDF3EF]">
+            {BRAND_SERVICE_LINE}
+          </span>
+          <div className="flex flex-wrap items-center gap-5 text-[13px] font-medium">
+            <button type="button" onClick={() => onOpenService('whatsapp-automation')} className="hover:underline underline-offset-4 cursor-pointer">
+              WhatsApp Automation
+            </button>
+            <button type="button" onClick={() => onOpenService('ai-receptionists-voice-agents')} className="hover:underline underline-offset-4 cursor-pointer">
+              AI Receptionists
+            </button>
+            <button type="button" onClick={() => onOpenService('website-development')} className="hover:underline underline-offset-4 cursor-pointer">
+              Websites
+            </button>
+            <button type="button" onClick={() => onOpenService('shopify-ecommerce-automation')} className="hover:underline underline-offset-4 cursor-pointer">
+              Shopify
+            </button>
+            <button type="button" onClick={() => onNavigate('real-estate')} className="hover:underline underline-offset-4 cursor-pointer">
+              Real Estate
+            </button>
           </div>
         </div>
       </section>
 
-      {/* 3. CORE SERVICES */}
-      <section className="bg-[#FAF9F6] border-b border-[#E5E3DC]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      {/* 4. BUSINESS PROBLEMS WE SOLVE */}
+      <section className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20">
+        <div className="max-w-2xl space-y-3 mb-10">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+            Business Problems We Solve
+          </div>
+          <h2 className="text-[30px] sm:text-[36px] font-bold tracking-[-0.02em] text-[#202723]">
+            Replace repetitive manual chasing with calm, connected operations.
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {PROBLEMS.map((item, idx) => (
+            <div
+              key={item.title}
+              className="bg-white border border-[#E2E5E1] rounded-xl p-6 space-y-3"
+            >
+              <div className="text-[12px] font-mono-tech font-semibold text-[#154B35]">
+                0{idx + 1}
+              </div>
+              <h3 className="text-[17px] font-bold text-[#202723] leading-snug">
+                {item.title}
+              </h3>
+              <p className="text-[14px] text-[#4A544E] leading-relaxed">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. FEATURED AUTOMATION SERVICES */}
+      <section className="bg-[#EDF3EF] border-y border-[#D4E2D9]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20 space-y-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl space-y-2.5">
-              <div className="text-[13px] font-medium text-[#14532D]">Core Services</div>
-              <h2 className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-bold tracking-tight text-[#171A18]">
-                Connected websites, automation, ecommerce, and media systems
+              <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+                Featured Automation Services
+              </div>
+              <h2 className="text-[30px] sm:text-[36px] font-bold tracking-[-0.02em] text-[#202723]">
+                WhatsApp automation, AI agents, voice reception, and connected workflows.
               </h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('services')}
-              className="text-[14px] font-medium text-[#14532D] underline underline-offset-4 hover:text-[#171A18] cursor-pointer self-start md:self-auto whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#154B35] hover:underline cursor-pointer"
             >
-              View all 11 service pages
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-            {coreServices.map((svc) => (
-              <button
-                key={svc.slug}
-                type="button"
-                onClick={() =>
-                  svc.dedicatedRoute ? onNavigate(svc.dedicatedRoute) : onOpenService(svc.slug)
-                }
-                className="group text-left bg-white border border-[#E5E3DC] rounded-xl p-5 flex flex-col justify-between gap-4 hover:border-[#14532D] transition-colors cursor-pointer"
-              >
-                <div className="space-y-2">
-                  <div className="font-mono-tech text-[11px] text-[#68706A]">{svc.index}</div>
-                  <h3 className="text-[15px] font-semibold text-[#171A18] leading-snug group-hover:text-[#14532D]">
-                    {svc.title}
-                  </h3>
-                </div>
-                <span className="text-[12px] font-medium text-[#14532D] inline-flex items-center gap-1">
-                  Explore
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {secondaryService && (
-            <div className="pt-4 border-t border-[#E5E3DC] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <div className="text-[14px] text-[#4A524C]">
-                <strong className="text-[#171A18]">Separate secondary service:</strong> Author
-                Publicity — structured book launch pages, press kits, and honest media outreach
-                planning.
-              </div>
-              <button
-                type="button"
-                onClick={() => onOpenService(secondaryService.slug)}
-                className="text-[13px] font-medium text-[#14532D] underline underline-offset-4 hover:text-[#171A18] cursor-pointer self-start sm:self-auto whitespace-nowrap"
-              >
-                View Author Publicity
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 4. CONNECTED BUSINESS AUTOMATION EXPLANATION */}
-      <section className="bg-white border-b border-[#E5E3DC]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20 space-y-8">
-          <div className="max-w-2xl space-y-2.5">
-            <div className="text-[13px] font-medium text-[#14532D]">
-              Connected Business Automation
-            </div>
-            <h2 className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-bold tracking-tight text-[#171A18]">
-              How enquiries, websites, stores, and human handover fit together
-            </h2>
-            <p className="text-[15px] text-[#4A524C] leading-relaxed">
-              Switch business types below to trace how routine capture stays organized while
-              sensitive conversations always transfer cleanly to real people.
-            </p>
-          </div>
-
-          <BusinessAutomationFlow />
-        </div>
-      </section>
-
-      {/* 5. INDUSTRIES (ALL 11 BALANCED) */}
-      <section className="bg-[#FAF9F6] border-b border-[#E5E3DC]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <div className="max-w-2xl space-y-2.5">
-              <div className="text-[13px] font-medium text-[#14532D]">Industries</div>
-              <h2 className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-bold tracking-tight text-[#171A18]">
-                Practical systems shaped for 11 distinct business sectors
-              </h2>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('industries')}
-              className="text-[14px] font-medium text-[#14532D] underline underline-offset-4 cursor-pointer self-start md:self-auto"
-            >
-              View industry details
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {INDUSTRIES.map((industry) => (
-              <div
-                key={industry.id}
-                className="bg-white border border-[#E5E3DC] rounded-xl p-5 flex flex-col justify-between gap-3"
-              >
-                <div className="space-y-1.5">
-                  <h3 className="text-[16px] font-semibold text-[#171A18]">{industry.title}</h3>
-                  <p className="text-[13px] text-[#4A524C] leading-relaxed">{industry.summary}</p>
-                </div>
-                {industry.route ? (
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(industry.route!)}
-                    className="text-[13px] font-medium text-[#14532D] underline underline-offset-4 self-start cursor-pointer"
-                  >
-                    Open dedicated Real Estate page
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('portfolio')}
-                    className="text-[13px] font-medium text-[#4A524C] hover:text-[#14532D] underline underline-offset-4 self-start cursor-pointer"
-                  >
-                    See related concept builds
-                  </button>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. FEATURED PORTFOLIO (BALANCED SELECTION) */}
-      <section className="bg-white border-b border-[#E5E3DC]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20 space-y-10">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <div className="max-w-2xl space-y-2.5">
-              <div className="text-[13px] font-medium text-[#14532D]">
-                Featured Concept Portfolio · {PORTFOLIO_CONCEPTS.length} Published Builds
-              </div>
-              <h2 className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-bold tracking-tight text-[#171A18]">
-                Balanced demonstrations across automation, Shopify, websites, real estate, and AI
-              </h2>
-              <p className="text-[14px] text-[#4A524C]">
-                Every item is an independent concept build using fictional business identities and
-                sample data.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('portfolio')}
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#14532D] underline underline-offset-4 hover:text-[#171A18] cursor-pointer self-start md:self-auto whitespace-nowrap"
-            >
-              Browse all {PORTFOLIO_CONCEPTS.length} concepts
+              View all services
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {FEATURED_HOME_CONCEPTS.map((concept) => (
-              <ConceptCard key={concept.slug} concept={concept} onOpen={onOpenProject} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. PROJECT DELIVERY PROCESS */}
-      <section className="bg-[#FAF9F6] border-b border-[#E5E3DC]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20 space-y-10">
-          <div className="max-w-2xl space-y-2.5">
-            <div className="text-[13px] font-medium text-[#14532D]">Project Delivery Process</div>
-            <h2 className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-bold tracking-tight text-[#171A18]">
-              Clear written scope from start to handover
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {DELIVERY_STEPS.map((step) => (
-              <div key={step.num} className="space-y-2.5 pt-5 border-t border-[#14532D]">
-                <div className="font-mono-tech text-[12px] text-[#14532D]">{step.num}</div>
-                <h3 className="text-[17px] font-semibold text-[#171A18]">{step.title}</h3>
-                <p className="text-[14px] text-[#4A524C] leading-relaxed">{step.detail}</p>
+            {/* Primary featured WhatsApp card */}
+            <div className="md:col-span-2 lg:col-span-2 bg-[#103C2B] text-[#FAFAF7] rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-3">
+                <div className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#EDF3EF] uppercase tracking-[0.06em]">
+                  <MessageSquare className="w-4 h-4" />
+                  Primary Service
+                </div>
+                <h3 className="text-[26px] font-bold leading-tight">
+                  WhatsApp Business Automation
+                </h3>
+                <p className="text-[15px] text-[#EDF3EF]/85 leading-relaxed max-w-2xl">
+                  Help customers get clear answers fast across text messages, voice notes, and
+                  attached images. Capture enquiries, qualify leads, book appointments, update your
+                  CRM and SQL database, keep conversation memory, and hand sensitive chats straight
+                  to your staff — built with approved integrations and consent-based communication.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 pt-2 text-[13.5px] text-[#EDF3EF]/90">
+                  {[
+                    'Automated text, voice & image processing',
+                    'Appointment booking & customer follow up',
+                    'CRM, database & conversation memory',
+                    'Human handover & WhatsApp ecommerce',
+                  ].map((item) => (
+                    <div key={item} className="flex items-center gap-2">
+                      <Check className="w-4 h-4 shrink-0 text-[#A7CEB8]" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
+              <div className="flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => onOpenService('whatsapp-automation')}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FAFAF7] text-[#103C2B] hover:bg-[#EDF3EF] text-[13.5px] font-bold rounded-md cursor-pointer transition-colors"
+                >
+                  Explore WhatsApp Automation
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenProject('whatsapp-ai-multimodal-support-agent')}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/30 hover:bg-white/10 text-[#FAFAF7] text-[13.5px] font-semibold rounded-md cursor-pointer transition-colors"
+                >
+                  Inspect WhatsApp Workflow
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onOpenService('ai-receptionists-voice-agents')}
+              className="text-left bg-white border border-[#D4E2D9] hover:border-[#154B35] rounded-2xl p-6 flex flex-col justify-between gap-5 cursor-pointer transition-colors"
+            >
+              <div className="space-y-3">
+                <PhoneCall className="w-5 h-5 text-[#154B35]" />
+                <h3 className="text-[19px] font-bold text-[#202723]">
+                  AI Receptionists &amp; Voice Agents
+                </h3>
+                <p className="text-[14px] text-[#4A544E] leading-relaxed">
+                  Telephone assistants, missed-call recovery, call routing, customer qualification,
+                  and appointment scheduling with safe escalation rules.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#154B35]">
+                View service <ArrowRight className="w-4 h-4" />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenService('ai-agents-intelligent-assistants')}
+              className="text-left bg-white border border-[#D4E2D9] hover:border-[#154B35] rounded-2xl p-6 flex flex-col justify-between gap-5 cursor-pointer transition-colors"
+            >
+              <div className="space-y-3">
+                <Bot className="w-5 h-5 text-[#154B35]" />
+                <h3 className="text-[19px] font-bold text-[#202723]">
+                  Custom AI Agents &amp; Assistants
+                </h3>
+                <p className="text-[14px] text-[#4A544E] leading-relaxed">
+                  Knowledge-base assistants, multi-agent systems, persistent memory, MCP tool
+                  integration, Jarvis-style interfaces, self-hosted assistants, OpenClaw, Hermes,
+                  Gemini, ChatGPT, Claude Code, and Grok integrations plus troubleshooting.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#154B35]">
+                View service <ArrowRight className="w-4 h-4" />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenService('n8n-workflow-automation')}
+              className="text-left bg-white border border-[#D4E2D9] hover:border-[#154B35] rounded-2xl p-6 flex flex-col justify-between gap-5 cursor-pointer transition-colors"
+            >
+              <div className="space-y-3">
+                <Workflow className="w-5 h-5 text-[#154B35]" />
+                <h3 className="text-[19px] font-bold text-[#202723]">
+                  n8n, CRM &amp; Email Automation
+                </h3>
+                <p className="text-[14px] text-[#4A544E] leading-relaxed">
+                  End-to-end n8n pipelines, lead routing, follow-up sequences, reporting digests,
+                  and repair of existing workflows that stopped working reliably.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#154B35]">
+                View service <ArrowRight className="w-4 h-4" />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenService('social-media-automation')}
+              className="text-left bg-white border border-[#D4E2D9] hover:border-[#154B35] rounded-2xl p-6 flex flex-col justify-between gap-5 cursor-pointer transition-colors"
+            >
+              <div className="space-y-3">
+                <Share2 className="w-5 h-5 text-[#154B35]" />
+                <h3 className="text-[19px] font-bold text-[#202723]">
+                  Social Media Automation
+                </h3>
+                <p className="text-[14px] text-[#4A544E] leading-relaxed">
+                  Scheduling, caption drafting, repurposing, video publishing, approval queues, and
+                  reporting across TikTok, Instagram, Facebook, YouTube, LinkedIn, and X.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#154B35]">
+                View service <ArrowRight className="w-4 h-4" />
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CONNECTED BUSINESS SYSTEMS */}
+      <section className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20 space-y-10">
+        <div className="max-w-3xl space-y-3">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+            Connected Business Systems
+          </div>
+          <h2 className="text-[30px] sm:text-[36px] font-bold tracking-[-0.02em] text-[#202723]">
+            Bring every customer entry point into one organized workflow.
+          </h2>
+          <p className="text-[15.5px] text-[#4A544E] leading-relaxed">
+            The examples below illustrate client business systems we connect. They are not personal
+            contact methods for JOHN JASPER (project enquiries use email only).
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-11 gap-4 items-stretch">
+          <div className="lg:col-span-4 bg-white border border-[#E2E5E1] rounded-2xl p-6 space-y-4">
+            <h3 className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#154B35]">
+              Incoming Customer Channels
+            </h3>
+            <ul className="space-y-2.5 text-[14.5px] text-[#202723] font-medium">
+              {[
+                'Website enquiries',
+                'WhatsApp messages',
+                'Email enquiries',
+                'Social media messages',
+                'Telephone calls',
+              ].map((channel) => (
+                <li key={channel} className="px-3.5 py-2.5 rounded-lg bg-[#FAFAF7] border border-[#E2E5E1]">
+                  {channel}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3 flex items-center justify-center py-2">
+            <div className="w-full bg-[#154B35] text-[#FAFAF7] rounded-2xl p-6 text-center space-y-2">
+              <Workflow className="w-6 h-6 mx-auto text-[#EDF3EF]" />
+              <div className="text-[15px] font-bold">Routing &amp; Logic</div>
+              <p className="text-[12.5px] text-[#EDF3EF]/85 leading-relaxed">
+                Filters requests, pulls conversation memory, applies business rules, and tracks status.
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-4 bg-white border border-[#E2E5E1] rounded-2xl p-6 space-y-4">
+            <h3 className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#154B35]">
+              Connected Business Actions
+            </h3>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 text-[14px] text-[#202723]">
+              {[
+                'AI receptionists & AI agents',
+                'CRM systems & databases',
+                'Appointment booking calendars',
+                'Automated customer follow up',
+                'Business team notifications',
+                'Human handover on exceptions',
+              ].map((action) => (
+                <li key={action} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#EDF3EF] text-[#103C2B] font-medium">
+                  <Check className="w-4 h-4 shrink-0 text-[#154B35]" />
+                  <span>{action}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. PROFESSIONAL INTRODUCTION VIDEO (HONEST MISSING ASSET DISCLOSURE) */}
+      <section className="bg-[#202723] text-[#FAFAF7]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <div className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#A7CEB8]">
+                <Film className="w-4 h-4" />
+                Brand Introduction Video (45–60s)
+              </div>
+              <h2 className="text-[30px] sm:text-[36px] font-bold tracking-[-0.02em] leading-[1.15]">
+                Discover What JOHN JASPER Can Build for Your Business
+              </h2>
+              <p className="text-[14.5px] text-white/75 leading-relaxed">
+                This slot is reserved for the rendered 45 to 60 second brand introduction video.
+                The final MP4 recording has not yet been uploaded, so no fake playback control is
+                shown here. The approved voiceover script appears beside it ready for recording.
+              </p>
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#154B35] hover:bg-[#1C6045] text-[#FAFAF7] text-[13.5px] font-semibold rounded-md transition-colors cursor-pointer"
+                >
+                  Discuss Your Project
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 bg-[#151A17] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10 text-[12px] font-mono-tech text-[#A7CEB8]">
+                <span>APPROVED VOICEOVER SCRIPT</span>
+                <span>MEDIA STATUS: MP4 PENDING</span>
+              </div>
+              <div className="space-y-3 text-[14.5px] leading-relaxed text-white/85">
+                <p>Running a business should not mean spending every day answering repetitive questions, chasing enquiries and managing disconnected systems.</p>
+                <p>At JOHN JASPER, we build intelligent solutions designed to make your business work better.</p>
+                <p>From WhatsApp automation and AI receptionists to intelligent agents, automated customer follow up and connected business workflows, we bring your essential business tools together.</p>
+                <p>We also build professional websites, Shopify stores and automated social media systems designed around your business goals.</p>
+                <p>Whether you manage a clinic, real estate agency, ecommerce brand or growing company, we can develop a solution around your needs.</p>
+                <p>Less repetitive work. Better communication. More time to focus on your business.</p>
+                <p className="pt-2 font-semibold text-white">
+                  {BRAND_NAME}. Intelligent solutions for modern businesses. Let us discuss your next project.
+                </p>
+              </div>
+              <div className="pt-3 border-t border-white/10 text-[12px] text-white/55">
+                End card: {BRAND_NAME} · {SITE_URL}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. TECHNICAL PORTFOLIO EVIDENCE + SEE INTELLIGENT SYSTEMS IN ACTION */}
+      <section className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20 space-y-16">
+        {/* Part A: 4 genuine n8n workflow screenshot projects (from 5 uploaded PNGs) */}
+        <div className="space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-3xl space-y-2.5">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+                Technical Portfolio Evidence
+              </div>
+              <h2 className="text-[30px] sm:text-[36px] font-bold tracking-[-0.02em] text-[#202723]">
+                Explore the systems behind our solutions
+              </h2>
+              <p className="text-[15.5px] text-[#4A544E] leading-relaxed">
+                Explore technical workflows, connected business systems and digital solutions
+                designed to solve practical business challenges. Every screenshot below opens in a
+                zoomable full-screen viewer with private endpoints redacted.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('portfolio')}
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#154B35] hover:underline cursor-pointer"
+            >
+              View all {PORTFOLIO_CONCEPTS.length} projects
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {TECHNICAL_SCREENSHOT_PROJECTS.map((project) => (
+              <ConceptCard
+                key={project.slug}
+                concept={project}
+                onOpen={onOpenProject}
+              />
             ))}
           </div>
         </div>
-      </section>
 
-      {/* 8. TRUST AND ACCOUNTABILITY */}
-      <section className="bg-[#171A18] text-[#FAF9F6]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20 space-y-10">
-          <div className="max-w-2xl space-y-2.5">
-            <div className="text-[13px] font-medium text-emerald-300">
-              Trust &amp; Accountability
+        {/* Part B: 2 real playable MP4 video demonstrations */}
+        <div className="pt-12 border-t border-[#E2E5E1] space-y-8">
+          <div className="max-w-3xl space-y-2.5">
+            <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+              Interactive Video Demonstrations
             </div>
-            <h2 className="text-[clamp(1.65rem,2.6vw,2.25rem)] font-bold tracking-tight text-white">
-              Straightforward standards without hype or fabricated claims
+            <h2 className="text-[28px] sm:text-[34px] font-bold tracking-[-0.02em] text-[#202723]">
+              See Intelligent Systems in Action
             </h2>
+            <p className="text-[15px] text-[#4A544E] leading-relaxed">
+              Two real MP4 technical reference recordings demonstrating voice interaction, tool
+              calling, and multilingual conversational ordering. Both videos load metadata only
+              until you press play and preserve their original landscape and portrait aspect ratios.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="space-y-2 pt-5 border-t border-white/15">
-              <h3 className="text-[17px] font-semibold text-white">Honest representation</h3>
-              <p className="text-[14px] text-white/75 leading-relaxed">
-                We do not publish invented testimonials, fake client logos, fabricated sales
-                results, or misleading location claims. Concept builds are always labelled clearly.
-              </p>
-            </div>
-            <div className="space-y-2 pt-5 border-t border-white/15">
-              <h3 className="text-[17px] font-semibold text-white">Written scope &amp; testing</h3>
-              <p className="text-[14px] text-white/75 leading-relaxed">
-                Deliverables, testing steps, human handover boundaries, and agreed support terms
-                are confirmed in writing before project build begins.
-              </p>
-            </div>
-            <div className="space-y-2 pt-5 border-t border-white/15">
-              <h3 className="text-[17px] font-semibold text-white">No guaranteed outcomes</h3>
-              <p className="text-[14px] text-white/75 leading-relaxed">
-                No automated tool guarantees revenue, rankings, or press placements. We build
-                reliable systems that improve consistency, clarity, and response speed.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 9. FREQUENTLY ASKED QUESTIONS */}
-      <section className="bg-white border-b border-[#E5E3DC]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-4 space-y-2.5">
-            <div className="text-[13px] font-medium text-[#14532D]">FAQ</div>
-            <h2 className="text-[clamp(1.65rem,2.4vw,2.1rem)] font-bold tracking-tight text-[#171A18]">
-              Frequently asked questions
-            </h2>
-          </div>
-
-          <div className="lg:col-span-8 divide-y divide-[#E5E3DC] border-y border-[#E5E3DC]">
-            {FAQS.map((faq, idx) => {
-              const isOpen = openFaq === idx;
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {PLAYABLE_VIDEO_PROJECTS.map((videoProject) => {
+              const isPortrait = videoProject.videoAsset?.orientation === 'portrait';
               return (
-                <div key={faq.q}>
+                <div
+                  key={videoProject.slug}
+                  className={`${isPortrait ? 'lg:col-span-5' : 'lg:col-span-7'} bg-white border border-[#E2E5E1] rounded-2xl p-5 sm:p-6 space-y-4`}
+                >
+                  {videoProject.videoAsset && (
+                    <NativeVideoPlayer
+                      asset={videoProject.videoAsset}
+                      title={videoProject.title}
+                      compact={isPortrait}
+                      ownershipNote={videoProject.ownershipNotice}
+                    />
+                  )}
+                  <div className="space-y-2 pt-1">
+                    <div className="text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#154B35]">
+                      {videoProject.label}
+                    </div>
+                    <h3 className="text-[19px] font-bold text-[#202723] leading-snug">
+                      {videoProject.title}
+                    </h3>
+                    <p className="text-[13.5px] text-[#4A544E] leading-relaxed">
+                      {videoProject.subtitle}
+                    </p>
+                  </div>
                   <button
                     type="button"
-                    onClick={() => setOpenFaq(isOpen ? null : idx)}
-                    className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
-                    aria-expanded={isOpen}
+                    onClick={() => onOpenProject(videoProject.slug)}
+                    className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#154B35] hover:underline cursor-pointer"
                   >
-                    <span className="text-[16px] font-semibold text-[#171A18]">{faq.q}</span>
-                    <ChevronDown
-                      className={`w-4 h-4 shrink-0 text-[#4A524C] transition-transform ${
-                        isOpen ? 'rotate-180' : ''
-                      }`}
-                    />
+                    View Project
+                    <ArrowRight className="w-4 h-4" />
                   </button>
-                  {isOpen && (
-                    <p className="pb-5 text-[14px] text-[#4A524C] leading-relaxed max-w-2xl">
-                      {faq.a}
-                    </p>
-                  )}
                 </div>
               );
             })}
@@ -424,47 +624,354 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
         </div>
       </section>
 
-      {/* 10. EMAIL ENQUIRY SECTION */}
-      <section className="bg-[#FAF9F6]">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20">
-          <div className="bg-white border border-[#E5E3DC] rounded-xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="text-[13px] font-medium text-[#14532D]">Email Enquiries</div>
-              <h2 className="text-[clamp(1.6rem,2.5vw,2.2rem)] font-bold tracking-tight text-[#171A18]">
-                Tell us what manual work or website problem you want to fix
+      {/* 9. WEBSITE AND SHOPIFY SERVICES */}
+      <section className="bg-white border-y border-[#E2E5E1]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20 grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="bg-[#FAFAF7] border border-[#E2E5E1] rounded-2xl p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <Globe className="w-6 h-6 text-[#154B35]" />
+              <h2 className="text-[26px] font-bold text-[#202723]">
+                Website Development &amp; Redesign
               </h2>
-              <p className="text-[15px] text-[#4A524C] leading-relaxed max-w-xl">
-                Send your enquiry directly to the relevant inbox below, or prepare a structured
-                project brief on our contact page.
+              <p className="text-[15px] text-[#4A544E] leading-relaxed">
+                Fast, readable websites built to earn trust and send enquiries straight into your
+                CRM, booking calendar, or inbox.
               </p>
-              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 pt-2 text-[14px]">
-                <a
-                  href={`mailto:${SERVICE_EMAIL}?subject=Automation%20%26%20Systems%20Enquiry`}
-                  className="inline-flex items-center gap-2 font-semibold text-[#14532D] underline underline-offset-4 hover:text-[#171A18]"
-                >
-                  <Mail className="w-4 h-4 shrink-0" />
-                  {SERVICE_EMAIL}
-                </a>
-                <a
-                  href={`mailto:${WEB_EMAIL}?subject=Website%20%26%20Shopify%20Enquiry`}
-                  className="inline-flex items-center gap-2 font-semibold text-[#14532D] underline underline-offset-4 hover:text-[#171A18]"
-                >
-                  <Mail className="w-4 h-4 shrink-0" />
-                  {WEB_EMAIL}
-                </a>
+              <div className="grid grid-cols-2 gap-2 text-[13.5px] text-[#202723]">
+                {[
+                  'WordPress & Elementor',
+                  'Wix & custom websites',
+                  'Website redesigns',
+                  'Landing & booking pages',
+                  'Chatbot integration',
+                  'CRM & maintenance',
+                ].map((item) => (
+                  <div key={item} className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-[#154B35] shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
               </div>
             </div>
+            <button
+              type="button"
+              onClick={() => onOpenService('website-development')}
+              className="self-start inline-flex items-center gap-2 px-5 py-2.5 bg-[#154B35] hover:bg-[#103C2B] text-[#FAFAF7] text-[13.5px] font-semibold rounded-md cursor-pointer transition-colors"
+            >
+              Explore Website Services
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
 
-            <div className="lg:col-span-5 flex lg:justify-end">
+          <div className="bg-[#FAFAF7] border border-[#E2E5E1] rounded-2xl p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <ShoppingBag className="w-6 h-6 text-[#154B35]" />
+              <h2 className="text-[26px] font-bold text-[#202723]">
+                Shopify Stores &amp; Ecommerce Automation
+              </h2>
+              <p className="text-[15px] text-[#4A544E] leading-relaxed">
+                Clear storefronts paired with smooth order management, inventory alerts, email
+                marketing, and consented WhatsApp customer updates.
+              </p>
+              <div className="grid grid-cols-2 gap-2 text-[13.5px] text-[#202723]">
+                {[
+                  'Shopify development',
+                  'Redesign & migration',
+                  'Product page polish',
+                  'Order & stock automation',
+                  'Email & support flows',
+                  'WhatsApp & video ads',
+                ].map((item) => (
+                  <div key={item} className="flex items-center gap-2">
+                    <Check className="w-4 h-4 text-[#154B35] shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenService('shopify-ecommerce-automation')}
+              className="self-start inline-flex items-center gap-2 px-5 py-2.5 bg-[#154B35] hover:bg-[#103C2B] text-[#FAFAF7] text-[13.5px] font-semibold rounded-md cursor-pointer transition-colors"
+            >
+              Explore Shopify Services
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. AI VIDEO SERVICES */}
+      <section className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20">
+        <div className="bg-[#EDF3EF] border border-[#D4E2D9] rounded-2xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-3">
+            <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+              AI Video Services
+            </div>
+            <h2 className="text-[28px] sm:text-[32px] font-bold text-[#202723]">
+              Short-form advertisements &amp; explainers planned for 16:9 and 9:16 feeds.
+            </h2>
+            <p className="text-[15px] text-[#4A544E] leading-relaxed">
+              We prepare scripts, storyboards, captions, and aspect-safe cuts for WhatsApp
+              automation, AI receptionists, clinics, Shopify products, real estate listings, social
+              workflows, connected systems, and spokesperson ads. Eight storyboard blueprints live
+              in our portfolio while rendered commercial MP4s remain pending upload.
+            </p>
+          </div>
+          <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
+            <button
+              type="button"
+              onClick={() => onOpenService('ai-video-production')}
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#154B35] hover:bg-[#103C2B] text-[#FAFAF7] text-[14px] font-semibold rounded-md cursor-pointer transition-colors"
+            >
+              Explore AI Video Services
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 11. INDUSTRIES */}
+      <section className="bg-white border-y border-[#E2E5E1]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20 space-y-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl space-y-2.5">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+                Industries We Serve
+              </div>
+              <h2 className="text-[30px] sm:text-[36px] font-bold tracking-[-0.02em] text-[#202723]">
+                Built for practical teams across service, clinic, property, and retail sectors.
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('industries')}
+              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#154B35] hover:underline cursor-pointer"
+            >
+              See all {INDUSTRIES.length} industries
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {INDUSTRIES.map((ind) => (
+              <button
+                key={ind.id}
+                type="button"
+                onClick={() => (ind.route ? onNavigate(ind.route) : onNavigate('industries'))}
+                className={`text-left rounded-xl p-5 border transition-colors cursor-pointer space-y-2 ${
+                  ind.featured
+                    ? 'bg-[#EDF3EF] border-[#154B35]/50 hover:border-[#154B35]'
+                    : 'bg-[#FAFAF7] border-[#E2E5E1] hover:border-[#154B35]'
+                }`}
+              >
+                <div className="text-[15.5px] font-bold text-[#202723]">{ind.title}</div>
+                <p className="text-[13px] text-[#4A544E] leading-relaxed line-clamp-3">
+                  {ind.summary}
+                </p>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 12. ADDITIONAL PORTFOLIO PROJECTS */}
+      <section className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20 space-y-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl space-y-2">
+            <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+              Additional Portfolio Projects
+            </div>
+            <h2 className="text-[28px] sm:text-[34px] font-bold text-[#202723]">
+              Websites, Shopify stores, real estate builds, and operational concepts.
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('portfolio')}
+            className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#154B35] hover:underline cursor-pointer"
+          >
+            Browse all {PORTFOLIO_CONCEPTS.length} projects
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {ADDITIONAL_HOME_CONCEPTS.map((project) => (
+            <ConceptCard key={project.slug} concept={project} onOpen={onOpenProject} />
+          ))}
+        </div>
+      </section>
+
+      {/* 13. PROJECT DELIVERY PROCESS */}
+      <section className="bg-[#EDF3EF] border-y border-[#D4E2D9]">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20 space-y-10">
+          <div className="max-w-2xl space-y-2.5">
+            <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+              Project Delivery Process
+            </div>
+            <h2 className="text-[30px] sm:text-[36px] font-bold text-[#202723]">
+              Clear paid phases from discovery through documented handover.
+            </h2>
+            <p className="text-[15px] text-[#4A544E]">
+              Every engagement follows a written scope agreed upfront. We do not offer free
+              reviews, free mockups, or unpaid project work.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {DELIVERY_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="bg-white border border-[#D4E2D9] rounded-xl p-5 space-y-2"
+              >
+                <div className="text-[12px] font-mono-tech font-semibold text-[#154B35]">
+                  Step {item.step}
+                </div>
+                <h3 className="text-[15.5px] font-bold text-[#202723]">{item.title}</h3>
+                <p className="text-[13px] text-[#4A544E] leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+            <div className="bg-[#154B35] text-[#FAFAF7] rounded-xl p-5 flex flex-col justify-between gap-3">
+              <ShieldCheck className="w-5 h-5 text-[#EDF3EF]" />
+              <div className="text-[14px] font-semibold leading-snug">
+                No fake testimonials, no invented awards, and no guaranteed outcome claims.
+              </div>
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 text-[14px] font-semibold bg-[#14532D] text-white hover:bg-[#0F3D25] rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                className="self-start text-[13px] font-semibold underline underline-offset-4 hover:text-[#EDF3EF] cursor-pointer"
               >
-                Discuss Your Project
-                <ArrowRight className="w-4 h-4" />
+                Start a Project
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 14. FREQUENTLY ASKED QUESTIONS */}
+      <section className="max-w-[920px] mx-auto px-5 sm:px-8 py-20 space-y-8">
+        <div className="space-y-2.5 text-center">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+            Frequently Asked Questions
+          </div>
+          <h2 className="text-[30px] sm:text-[36px] font-bold text-[#202723]">
+            Honest answers before you get in touch.
+          </h2>
+        </div>
+
+        <div className="divide-y divide-[#E2E5E1] border-y border-[#E2E5E1] bg-white rounded-2xl overflow-hidden">
+          {FAQS.map((faq, idx) => {
+            const expanded = openFaq === idx;
+            return (
+              <div key={faq.q}>
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(expanded ? null : idx)}
+                  aria-expanded={expanded}
+                  className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FAFAF7] cursor-pointer transition-colors"
+                >
+                  <span className="text-[15px] font-semibold text-[#202723]">{faq.q}</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-[#154B35] shrink-0 transition-transform ${
+                      expanded ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+                {expanded && (
+                  <div className="px-6 pb-5 text-[14.5px] text-[#4A544E] leading-relaxed">
+                    {faq.a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 15. TALK THROUGH YOUR NEXT MOVE */}
+      <section className="max-w-[1280px] mx-auto px-5 sm:px-8 pb-10">
+        <div className="bg-[#154B35] text-[#FAFAF7] rounded-2xl p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+          <div className="space-y-3 max-w-2xl">
+            <h2 className="text-[28px] sm:text-[34px] font-bold tracking-[-0.02em]">
+              Talk through your next move
+            </h2>
+            <p className="text-[15.5px] text-[#EDF3EF]/85 leading-relaxed">
+              Share which enquiry channel, workflow, website, or Shopify task takes the most effort
+              today. We will reply by email with practical next steps and paid phase options.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#FAFAF7] text-[#103C2B] hover:bg-[#EDF3EF] text-[14px] font-bold rounded-md cursor-pointer transition-colors"
+            >
+              Talk Through Your Next Move
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="inline-flex items-center gap-2 px-6 py-3 border border-white/30 hover:bg-white/10 text-[#FAFAF7] text-[14px] font-semibold rounded-md cursor-pointer transition-colors"
+            >
+              Map My Enquiry System
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 16. CONTACT SECTION */}
+      <section className="max-w-[1280px] mx-auto px-5 sm:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-white border border-[#E2E5E1] rounded-2xl p-7 space-y-3">
+            <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+              <Mail className="w-4 h-4" />
+              AI Automation, Workflows &amp; Systems
+            </div>
+            <a
+              href={`mailto:${SERVICE_EMAIL}`}
+              className="block text-[19px] font-bold text-[#202723] underline underline-offset-4 decoration-[#154B35]/40 hover:text-[#154B35] break-all"
+            >
+              {SERVICE_EMAIL}
+            </a>
+            <p className="text-[14px] text-[#4A544E]">
+              WhatsApp automation, AI receptionists, custom agents, n8n workflows, social
+              automation, AI video, and real estate systems.
+            </p>
+            <button
+              type="button"
+              onClick={() => handleCopy(SERVICE_EMAIL, 'service')}
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#154B35] hover:underline cursor-pointer pt-1"
+            >
+              {copiedEmail === 'service' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              {copiedEmail === 'service' ? 'Copied' : 'Copy email'}
+            </button>
+          </div>
+
+          <div className="bg-white border border-[#E2E5E1] rounded-2xl p-7 space-y-3">
+            <div className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#154B35]">
+              <Mail className="w-4 h-4" />
+              Websites &amp; Shopify
+            </div>
+            <a
+              href={`mailto:${WEB_EMAIL}`}
+              className="block text-[19px] font-bold text-[#202723] underline underline-offset-4 decoration-[#154B35]/40 hover:text-[#154B35] break-all"
+            >
+              {WEB_EMAIL}
+            </a>
+            <p className="text-[14px] text-[#4A544E]">
+              WordPress, Elementor, Wix, custom website builds, redesigns, Shopify stores,
+              migrations, and ecommerce automation.
+            </p>
+            <button
+              type="button"
+              onClick={() => handleCopy(WEB_EMAIL, 'web')}
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#154B35] hover:underline cursor-pointer pt-1"
+            >
+              {copiedEmail === 'web' ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              {copiedEmail === 'web' ? 'Copied' : 'Copy email'}
+            </button>
           </div>
         </div>
       </section>

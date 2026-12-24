@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Check,
+  Film,
   Pause,
   Play,
   ShieldAlert,
@@ -385,39 +386,21 @@ export function SocialCalendarDemo({ concept }: ConceptDemoProps) {
   );
 }
 
-// Interactive AI Video Storyboard Demo
+// Honest AI Video Production Storyboard (NO fake play button; clearly marks pending MP4)
 export function VideoStoryboardDemo({ concept }: ConceptDemoProps) {
   const scenes = concept.demoConfig?.scenes ?? [];
   const [idx, setIdx] = useState(0);
-  const [playing, setPlaying] = useState(false);
   const [vertical, setVertical] = useState(false);
-
-  useEffect(() => {
-    if (!playing || scenes.length === 0) return;
-    const t = window.setInterval(() => {
-      setIdx((prev) => (prev + 1) % scenes.length);
-    }, 2800);
-    return () => window.clearInterval(t);
-  }, [playing, scenes.length]);
 
   const current = scenes[idx] ?? scenes[0];
   if (!current) return null;
 
   return (
-    <div className="bg-[#171A18] text-white rounded-xl border border-white/10 p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setPlaying((p) => !p)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white text-[#171A18] text-[13px] font-semibold rounded-md cursor-pointer"
-          >
-            {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            {playing ? 'Pause' : 'Play Storyboard'}
-          </button>
-          <span className="text-[12px] font-mono-tech text-white/60 tabular-nums">
-            {current.time}
-          </span>
+    <div className="bg-[#202723] text-[#FAFAF7] rounded-xl border border-[#2E3732] p-6 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+        <div className="flex items-center gap-2.5 text-[13px] text-[#EDF3EF]">
+          <Film className="w-4 h-4 shrink-0" />
+          <span>Production storyboard only — rendered MP4 video file pending upload</span>
         </div>
 
         <div className="flex gap-1 bg-white/10 p-1 rounded-md">
@@ -425,37 +408,44 @@ export function VideoStoryboardDemo({ concept }: ConceptDemoProps) {
             type="button"
             onClick={() => setVertical(false)}
             className={`px-2.5 py-1 text-[12px] rounded cursor-pointer ${
-              !vertical ? 'bg-white text-[#171A18] font-medium' : 'text-white/70'
+              !vertical ? 'bg-[#FAFAF7] text-[#202723] font-medium' : 'text-white/75'
             }`}
           >
-            16:9 YouTube
+            16:9 YouTube / Web
           </button>
           <button
             type="button"
             onClick={() => setVertical(true)}
             className={`px-2.5 py-1 text-[12px] rounded cursor-pointer ${
-              vertical ? 'bg-white text-[#171A18] font-medium' : 'text-white/70'
+              vertical ? 'bg-[#FAFAF7] text-[#202723] font-medium' : 'text-white/75'
             }`}
           >
-            9:16 TikTok / Reels
+            9:16 Reels / TikTok
           </button>
         </div>
       </div>
 
-      <div className="flex justify-center bg-black/40 rounded-lg p-4">
+      <div className="flex justify-center bg-[#141916] rounded-lg p-5">
         <div
-          className={`relative overflow-hidden rounded-md transition-all duration-300 bg-[#0F3D25] ${
-            vertical ? 'w-[220px] aspect-[9/16]' : 'w-full max-w-[740px] aspect-[16/9]'
+          className={`relative overflow-hidden rounded-md bg-[#103C2B] border border-white/15 flex flex-col justify-between p-5 ${
+            vertical ? 'w-[240px] min-h-[340px]' : 'w-full max-w-[740px] min-h-[240px]'
           }`}
         >
-          {concept.imageKey && (
-            <ImageWithFallback src={ASSETS[concept.imageKey]} alt={current.title} />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-5">
-            <div className="text-[11px] font-mono-tech text-emerald-200">{current.time}</div>
-            <div className="text-[17px] font-semibold mt-0.5">{current.title}</div>
-            <p className="text-[13px] text-white/90 mt-1">{current.voiceover}</p>
-            <p className="text-[11px] text-white/60 mt-1">{current.formatNote}</p>
+          <div className="flex items-center justify-between text-[11px] font-mono-tech text-[#EDF3EF]/80">
+            <span>SCENE 0{idx + 1} OF 0{scenes.length}</span>
+            <span>{current.time}</span>
+          </div>
+
+          <div className="space-y-2 py-4">
+            <div className="text-[18px] font-semibold text-white">{current.title}</div>
+            <p className="text-[13px] text-[#EDF3EF]/90 leading-relaxed">
+              Voiceover: &ldquo;{current.voiceover}&rdquo;
+            </p>
+            <p className="text-[11px] text-white/65">{current.formatNote}</p>
+          </div>
+
+          <div className="text-[11px] text-white/55 border-t border-white/10 pt-2">
+            Frame guide: {vertical ? '9:16 Vertical' : '16:9 Landscape'} · Select any beat below to inspect script
           </div>
         </div>
       </div>
@@ -465,77 +455,16 @@ export function VideoStoryboardDemo({ concept }: ConceptDemoProps) {
           <button
             key={scene.title}
             type="button"
-            onClick={() => {
-              setPlaying(false);
-              setIdx(i);
-            }}
-            className={`p-3 rounded-md border text-left cursor-pointer ${
+            onClick={() => setIdx(i)}
+            className={`p-3 rounded-md border text-left cursor-pointer transition-colors ${
               idx === i
-                ? 'bg-white/15 border-white text-white'
-                : 'bg-white/5 border-white/10 text-white/60 hover:text-white'
+                ? 'bg-[#154B35] border-[#EDF3EF]/60 text-white'
+                : 'bg-white/5 border-white/10 text-white/70 hover:text-white hover:bg-white/10'
             }`}
           >
             <div className="text-[11px] font-mono-tech tabular-nums">{scene.time}</div>
             <div className="text-[12px] font-medium mt-0.5">{scene.title}</div>
           </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// Interactive Author Publicity Launch Tracker
-export function AuthorCampaignDemo({ concept }: ConceptDemoProps) {
-  const initial = concept.demoConfig?.campaigns ?? [];
-  const [rows, setRows] = useState(initial);
-
-  const cycle = (idx: number) => {
-    const order = ['Drafted', 'Scheduled', 'In Outreach', 'Ready'];
-    setRows((prev) =>
-      prev.map((row, i) =>
-        i === idx
-          ? { ...row, status: order[(order.indexOf(row.status) + 1) % order.length] }
-          : row
-      )
-    );
-  };
-
-  return (
-    <div className="bg-white border border-[#E5E3DC] rounded-xl overflow-hidden">
-      <div className="grid grid-cols-1 md:grid-cols-12 border-b border-[#E5E3DC]">
-        <div className="md:col-span-5 aspect-[4/3] md:aspect-auto">
-          <ImageWithFallback
-            src={ASSETS.authorBookEditorial}
-            alt="Minimalist linen hardcover book editorial flat-lay"
-          />
-        </div>
-        <div className="md:col-span-7 p-6 flex flex-col justify-center space-y-3">
-          <div className="text-[12px] font-medium text-[#14532D]">Secondary Service Concept</div>
-          <h4 className="text-[20px] font-bold text-[#171A18]">{concept.fictionalBrand}</h4>
-          <p className="text-[14px] text-[#4A524C] leading-relaxed">
-            Click any campaign milestone status below to update the launch checklist. No press
-            placements, reviews, or sales outcomes are ever guaranteed.
-          </p>
-        </div>
-      </div>
-
-      <div className="divide-y divide-[#E5E3DC]">
-        {rows.map((row, i) => (
-          <div key={row.stage} className="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <div className="text-[14px] font-semibold text-[#171A18]">
-                {row.stage} · {row.channel}
-              </div>
-              <div className="text-[13px] text-[#4A524C] mt-0.5">{row.deliverable}</div>
-            </div>
-            <button
-              type="button"
-              onClick={() => cycle(i)}
-              className="px-3.5 py-1.5 text-[12px] font-medium bg-[#EFF4F1] text-[#0F3D25] hover:bg-[#14532D] hover:text-white rounded-md transition-colors cursor-pointer self-start sm:self-auto"
-            >
-              {row.status}
-            </button>
-          </div>
         ))}
       </div>
     </div>

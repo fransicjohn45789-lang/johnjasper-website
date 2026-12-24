@@ -1,46 +1,67 @@
 import type { PortfolioCategory, PortfolioConcept } from '../types/site';
+import { TECHNICAL_EVIDENCE_PROJECTS } from './conceptsTechnicalEvidence';
 import { REAL_ESTATE_CONCEPTS_DATA } from './conceptsRealEstate';
 import { AGENTS_AND_OPS_CONCEPTS } from './conceptsAgentsAndOps';
 import { WEB_AND_MEDIA_CONCEPTS } from './conceptsWebAndMedia';
 
-// Exact 50 published original concept builds:
-// Real Estate: 12 | AI Agents & Receptionists: 8 | Business Automation & CRM: 8
-// Website Development: 8 | Shopify & Ecommerce: 6 | Social Media Automation: 4
-// AI Video: 3 | Author Publicity: 1
+// Exact 45 distinct published portfolio projects (zero duplicates, zero Author Publicity):
+// AI and Automation: 19 (6 genuine uploaded evidence + 8 Real Estate + 5 additional concepts)
+// Websites: 9 (3 Real Estate + 6 multi-industry)
+// Shopify: 9
+// AI Video: 8 (7 cross-industry storyboards + 1 Real Estate storyboard; MP4s honestly flagged pending)
 export const PORTFOLIO_CONCEPTS: PortfolioConcept[] = [
-  ...REAL_ESTATE_CONCEPTS_DATA,
+  ...TECHNICAL_EVIDENCE_PROJECTS,
   ...AGENTS_AND_OPS_CONCEPTS,
+  ...REAL_ESTATE_CONCEPTS_DATA,
   ...WEB_AND_MEDIA_CONCEPTS,
 ];
 
-export const REAL_ESTATE_CONCEPTS = PORTFOLIO_CONCEPTS.filter(
-  (c) => c.primaryCategory === 'Real Estate'
-);
+// Real uploaded technical workflow screenshots (4 distinct n8n projects from 5 supplied PNGs)
+export const TECHNICAL_SCREENSHOT_PROJECTS: PortfolioConcept[] =
+  TECHNICAL_EVIDENCE_PROJECTS.filter((c) => c.evidenceImages && c.evidenceImages.length > 0);
 
-export const FEATURED_HOME_CONCEPTS: PortfolioConcept[] = [
-  // Balanced cross-business selection: Automation, Shopify, Real Estate, Website, AI Agent, Social, Video, Author Publicity
-  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'n8n-lead-capture-and-routing-workflow')!,
+// Real playable uploaded MP4 video demonstrations (2 genuine MP4 files)
+export const PLAYABLE_VIDEO_PROJECTS: PortfolioConcept[] =
+  TECHNICAL_EVIDENCE_PROJECTS.filter((c) => Boolean(c.videoAsset));
+
+// Real Estate industry subset (all 12 preserved concepts)
+export const REAL_ESTATE_CONCEPTS: PortfolioConcept[] =
+  PORTFOLIO_CONCEPTS.filter((c) => c.isRealEstate);
+
+// Additional curated showcase concepts for homepage section 12
+export const ADDITIONAL_HOME_CONCEPTS: PortfolioConcept[] = [
   PORTFOLIO_CONCEPTS.find((c) => c.slug === 'artisan-ceramic-shopify-storefront')!,
-  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'luxury-residential-property-website')!,
-  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'dental-clinic-ai-receptionist')!,
   PORTFOLIO_CONCEPTS.find((c) => c.slug === 'dental-studio-redesign-website')!,
-  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'dental-clinic-social-content-calendar')!,
-  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'ecommerce-product-ad-video-concept')!,
-  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'real-estate-ai-receptionist')!,
-  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'nonfiction-book-launch-publicity-kit')!,
+  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'luxury-residential-property-website')!,
+  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'social-media-multi-platform-publishing-hub')!,
+  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'shopify-post-purchase-and-support-automation')!,
+  PORTFOLIO_CONCEPTS.find((c) => c.slug === 'local-bakery-and-cafe-website')!,
 ].filter(Boolean);
 
 export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
   'All',
-  'Real Estate',
-  'AI Agents & Receptionists',
-  'Business Automation & CRM',
-  'Website Development',
-  'Shopify & Ecommerce',
-  'Social Media Automation',
+  'Websites',
+  'Shopify',
+  'AI and Automation',
   'AI Video',
-  'Author Publicity',
 ];
+
+export const PORTFOLIO_INDUSTRY_FILTERS = [
+  'All Industries',
+  'Real Estate',
+  'Dental',
+  'Veterinary',
+  'Medical',
+  'Ecommerce',
+  'Shopify',
+  'Hospitality',
+  'Restaurants',
+  'Professional Services',
+  'Marketing Agencies',
+  'Beauty & Wellness',
+  'Local Services',
+  'Founders',
+] as const;
 
 export function getCategoryCount(category: PortfolioCategory): number {
   if (category === 'All') return PORTFOLIO_CONCEPTS.length;

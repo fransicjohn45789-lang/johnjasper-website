@@ -6,9 +6,10 @@ export const INDUSTRIES: IndustryProfile[] = [
     title: 'Real Estate',
     featured: true,
     route: 'real-estate',
-    relatedCategory: 'Real Estate',
+    relatedCategory: 'AI and Automation',
+    problemSolved: 'Enquiries go cold between viewings while listings, WhatsApp threads, calendars, and CRM records live in separate tools.',
     summary:
-      'Property listing websites, AI receptionists, WhatsApp booking threads, CRM pipelines, rental management, and social media workflows for agencies and developers.',
+      'Property listing websites, AI receptionists, WhatsApp viewing booking, CRM pipelines, rental management, and property marketing workflows.',
     workflows: [
       'Property enquiry capture & qualification',
       'Viewing appointment scheduling',
@@ -18,33 +19,36 @@ export const INDUSTRIES: IndustryProfile[] = [
   {
     id: 'dental-practices',
     title: 'Dental Practices',
-    relatedCategory: 'AI Agents & Receptionists',
+    relatedCategory: 'AI and Automation',
+    problemSolved: 'Front-desk teams miss phone enquiries during patient check-ins and answer repeated hours, parking, and hygiene recall calls.',
     summary:
-      'Calm clinic websites, after-hours patient enquiry handling, appointment request flows, and hygiene recall reminders that lighten front-desk load.',
+      'Calm clinic websites, after-hours patient enquiry handling, appointment request flows, and recall reminders with strict clinical escalation.',
     workflows: [
       'New patient enquiry intake',
       'Recall & pre-visit reminders',
-      'Clear human transfer for clinical questions',
+      'Human handover for clinical symptoms',
     ],
   },
   {
-    id: 'veterinary-practices',
-    title: 'Veterinary Practices',
-    relatedCategory: 'AI Agents & Receptionists',
+    id: 'veterinary-clinics',
+    title: 'Veterinary Clinics',
+    relatedCategory: 'AI and Automation',
+    problemSolved: 'Routine booster and repeat-prescription requests jam morning phone lines alongside genuine pet emergencies.',
     summary:
-      'Structured booking guidance, vaccination reminder emails, repeat-prescription request forms, and immediate emergency routing for pet owners.',
+      'Structured booking guidance, vaccination reminder emails, prescription intake forms, and immediate emergency contact routing.',
     workflows: [
       'Routine appointment requests',
       'Vaccination & check-up reminders',
-      'Emergency line priority routing',
+      'Immediate emergency priority routing',
     ],
   },
   {
     id: 'medical-clinics',
     title: 'Medical Clinics',
-    relatedCategory: 'AI Agents & Receptionists',
+    relatedCategory: 'AI and Automation',
+    problemSolved: 'Administrative teams spend hours repeating clinic directions, forms, and scheduling basics.',
     summary:
-      'Accessible clinic websites, administrative FAQ assistants, intake form routing, and structured callback logs designed strictly around non-clinical admin.',
+      'Accessible clinic websites, non-clinical FAQ assistants, intake routing, and structured callback logs.',
     workflows: [
       'Admin FAQ & directions replies',
       'Callback request logging',
@@ -52,11 +56,38 @@ export const INDUSTRIES: IndustryProfile[] = [
     ],
   },
   {
+    id: 'ecommerce-businesses',
+    title: 'Ecommerce Businesses',
+    relatedCategory: 'Shopify',
+    problemSolved: 'Growing order volumes create repetitive "where is my order?" emails, stock surprises, and disconnected marketing updates.',
+    summary:
+      'Storefront optimization, post-purchase notifications, inventory alerts, support triage, and product ad workflows.',
+    workflows: [
+      'Order status & tracking replies',
+      'Low-stock threshold digests',
+      'Consented post-purchase follow-ups',
+    ],
+  },
+  {
+    id: 'shopify-stores',
+    title: 'Shopify Stores',
+    relatedCategory: 'Shopify',
+    problemSolved: 'Messy product pages and fragmented apps cause shopper hesitation and manual back-office work.',
+    summary:
+      'Shopify builds, redesigns, migrations, product page improvements, WhatsApp ecommerce updates, and email flows.',
+    workflows: [
+      'Storefront & product page polish',
+      'Shopify migration & catalogue cleanup',
+      'WhatsApp & email customer updates',
+    ],
+  },
+  {
     id: 'hotels-hospitality',
     title: 'Hotels & Hospitality',
-    relatedCategory: 'Website Development',
+    relatedCategory: 'Websites',
+    problemSolved: 'High-fee listing platforms dilute direct guest relationships while pre-arrival questions overload reception.',
     summary:
-      'Direct booking showcases, guest pre-arrival messaging, event hire enquiries, and follow-up emails built for boutique hotels and venues.',
+      'Direct booking showcases, guest pre-arrival messaging, event hire enquiries, and calm post-stay follow-up.',
     workflows: [
       'Direct stay & group hire intake',
       'Pre-arrival check-in guidance',
@@ -64,23 +95,25 @@ export const INDUSTRIES: IndustryProfile[] = [
     ],
   },
   {
-    id: 'shopify-ecommerce',
-    title: 'Shopify & Ecommerce Businesses',
-    relatedCategory: 'Shopify & Ecommerce',
+    id: 'restaurants',
+    title: 'Restaurants & Cafes',
+    relatedCategory: 'Websites',
+    problemSolved: 'Unreadable PDF menus, peak-hour call interruptions, and messy catering enquiries frustrate busy guests.',
     summary:
-      'Custom Shopify storefronts, product page polish, post-purchase email automation, order-status triage, and social catalogue video workflows.',
+      'Mobile-friendly menus, table & catering request forms, multilingual voice ordering concepts, and scheduled social updates.',
     workflows: [
-      'Storefront design & conversion flow',
-      'Post-purchase & reorder email flows',
-      'Product launch & ad video kits',
+      'Readable menus & allergen notes',
+      'Table & group catering intake',
+      'Multilingual voice order concepts',
     ],
   },
   {
     id: 'professional-services',
     title: 'Professional Services',
-    relatedCategory: 'Business Automation & CRM',
+    relatedCategory: 'Websites',
+    problemSolved: 'Generic websites fail to clarify service scope while discovery briefs and proposal follow-ups live in scattered emails.',
     summary:
-      'Credible websites, structured consultation intake, CRM deal tracking, onboarding checklists, and polite proposal follow-ups for advisory firms.',
+      'Credible multi-page websites, consultation intake, CRM deal tracking, onboarding checklists, and polite follow-ups.',
     workflows: [
       'Consultation brief qualification',
       'Client onboarding checklists',
@@ -88,51 +121,55 @@ export const INDUSTRIES: IndustryProfile[] = [
     ],
   },
   {
+    id: 'marketing-agencies',
+    title: 'Marketing Agencies',
+    relatedCategory: 'AI and Automation',
+    problemSolved: 'Manual SEO research, repetitive social repurposing, and multi-channel client approvals slow campaign delivery.',
+    summary:
+      'Modular n8n SEO content pipelines, six-platform social approval queues, reporting digests, and client landing pages.',
+    workflows: [
+      'SEO research & brief pipelines',
+      'Multi-platform social review queues',
+      'Automated reporting summaries',
+    ],
+  },
+  {
     id: 'beauty-wellness',
     title: 'Beauty & Wellness',
-    relatedCategory: 'Social Media Automation',
+    relatedCategory: 'Websites',
+    problemSolved: 'Unclear treatment menus and last-minute no-shows leave gaps in appointment schedules.',
     summary:
-      'Polished treatment websites, booking reminders, skincare/product storefront flows, and steady short-form social content calendars.',
+      'Serene treatment websites, booking reminders, refill/product store flows, and steady social content calendars.',
     workflows: [
-      'Treatment menu & booking flow',
-      'Appointment reminder sequences',
-      'Multi-channel social draft queues',
+      'Treatment menu & consultation intake',
+      'Pre-visit reminder sequences',
+      'Product store & refill emails',
     ],
   },
   {
-    id: 'home-services',
-    title: 'Home Services',
-    relatedCategory: 'Business Automation & CRM',
+    id: 'local-services',
+    title: 'Local Service Businesses',
+    relatedCategory: 'AI and Automation',
+    problemSolved: 'Teams miss calls while out on jobs and lose track of quote requests across texts and voicemail.',
     summary:
-      'Quote intake websites, missed-call follow-up messages, job triage boards, and appointment reminders for contractors and repair teams.',
+      'Clean service websites, missed-call recovery flows, structured quote intake, and simple appointment reminders.',
     workflows: [
-      'Structured job & postcode intake',
-      'Missed-call SMS recovery',
-      'Quote follow-up automation',
-    ],
-  },
-  {
-    id: 'local-businesses',
-    title: 'Local Businesses',
-    relatedCategory: 'Website Development',
-    summary:
-      'Clean, mobile-ready websites, enquiry forms, local email lists, and simple operational workflows that replace messy paper or inbox notes.',
-    workflows: [
-      'Clear service & hours pages',
-      'Direct email enquiry routing',
-      'Repeatable social content drafts',
+      'Job & postcode enquiry intake',
+      'Missed-call SMS / email follow-up',
+      'Polite quote check-in reminders',
     ],
   },
   {
     id: 'founders-growing-companies',
     title: 'Founders & Growing Companies',
-    relatedCategory: 'Business Automation & CRM',
+    relatedCategory: 'AI and Automation',
+    problemSolved: 'Early tools grow disconnected fast, pulling founders into repetitive admin instead of core product and customer work.',
     summary:
-      'Practical n8n workflows, CRM foundations, launch landing pages, product video explainers, and connected customer systems built to scale cleanly.',
+      'Practical n8n workflows, CRM foundations, custom AI assistants, launch websites, and video explainers.',
     workflows: [
       'Cross-tool workflow orchestration',
-      'Launch websites & demo videos',
-      'Internal ops & reporting digests',
+      'Custom AI assistants & memory',
+      'Operations & reporting digests',
     ],
   },
 ];

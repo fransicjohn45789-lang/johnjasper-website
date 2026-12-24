@@ -10,14 +10,10 @@ export type PageRoute =
 
 export type PortfolioCategory =
   | 'All'
-  | 'Real Estate'
-  | 'AI Agents & Receptionists'
-  | 'Business Automation & CRM'
-  | 'Website Development'
-  | 'Shopify & Ecommerce'
-  | 'Social Media Automation'
-  | 'AI Video'
-  | 'Author Publicity';
+  | 'Websites'
+  | 'Shopify'
+  | 'AI and Automation'
+  | 'AI Video';
 
 export type RealEstateSubCategory =
   | 'All'
@@ -26,6 +22,38 @@ export type RealEstateSubCategory =
   | 'CRM & Management'
   | 'Matching & Booking'
   | 'Media & Social';
+
+export type ProjectStatusLabel =
+  | 'Technical demonstration'
+  | 'Educational technical reference'
+  | 'Concept build'
+  | 'Video storyboard (media pending)';
+
+export interface EvidenceImage {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  redactionNote?: string;
+}
+
+export interface VideoMediaAsset {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  durationLabel: string;
+  durationSeconds: number;
+  orientation: 'landscape' | 'portrait';
+  alt: string;
+}
+
+export interface WorkflowStage {
+  stage: string;
+  title: string;
+  detail: string;
+}
 
 export interface ProjectArtifact {
   id: 'workflow' | 'schema' | 'templates' | 'handover' | 'delivery';
@@ -52,14 +80,16 @@ export type DemoType =
   | 'promo-video'
   | 'developer-launch'
   | 'investor-qualification'
-  // New distinct interactive archetypes for the remaining 38 concepts
+  // Additional concept archetypes
   | 'agent-desk'
   | 'workflow-mapper'
   | 'website-showcase'
   | 'shopify-storefront'
   | 'social-calendar'
   | 'video-storyboard'
-  | 'author-campaign';
+  // Genuine uploaded evidence types
+  | 'technical-screenshot'
+  | 'video-demo';
 
 export interface DemoConfig {
   tagline: string;
@@ -67,7 +97,6 @@ export interface DemoConfig {
   primaryMetricValue: string;
   secondaryMetricLabel: string;
   secondaryMetricValue: string;
-  // Used by agent-desk
   chatPrompts?: {
     label: string;
     customer: string;
@@ -75,24 +104,22 @@ export interface DemoConfig {
     action: string;
     handover?: boolean;
   }[];
-  // Used by workflow-mapper
   steps?: {
     title: string;
     channel: string;
     detail: string;
     handover?: boolean;
   }[];
-  // Used by website-showcase
   navItems?: string[];
   sections?: { title: string; body: string }[];
-  // Used by shopify-storefront
   products?: { name: string; sku: string; price: number; detail: string }[];
-  // Used by social-calendar
-  posts?: { channel: 'Instagram' | 'TikTok' | 'Facebook' | 'YouTube'; format: string; day: string; caption: string }[];
-  // Used by video-storyboard
+  posts?: {
+    channel: 'Instagram' | 'TikTok' | 'Facebook' | 'YouTube' | 'LinkedIn' | 'X';
+    format: string;
+    day: string;
+    caption: string;
+  }[];
   scenes?: { time: string; title: string; voiceover: string; formatNote: string }[];
-  // Used by author-campaign
-  campaigns?: { stage: string; channel: string; deliverable: string; status: string }[];
 }
 
 export interface PortfolioConcept {
@@ -102,14 +129,28 @@ export interface PortfolioConcept {
   fictionalBrand: string;
   subtitle: string;
   industry: string;
+  industryTags?: string[];
   primaryCategory: Exclude<PortfolioCategory, 'All'>;
   realEstateGroup?: Exclude<RealEstateSubCategory, 'All'>;
+  isRealEstate?: boolean;
+  isRealEvidence?: boolean;
+  isPlayableVideo?: boolean;
   categories: Exclude<PortfolioCategory, 'All'>[];
   featuredOnHome: boolean;
-  label: 'Concept build';
+  label: ProjectStatusLabel;
   accentHex: string;
   surfaceMode: 'light' | 'dark';
   imageKey?: keyof typeof import('../data/assets').ASSETS;
+  evidenceImages?: EvidenceImage[];
+  videoAsset?: VideoMediaAsset;
+  technologies?: string[];
+  businessApplications?: string[];
+  intendedBenefits?: string[];
+  workflowStages?: WorkflowStage[];
+  architectureSummary?: string;
+  systemOutput?: string;
+  ownershipNotice?: string;
+  uncertainItems?: string[];
   overview: string;
   operationalProblem: string;
   systemSolution: string;
@@ -135,6 +176,7 @@ export interface ServicePageData {
   integrations: string[];
   handoverRules: string[];
   relatedCategory: Exclude<PortfolioCategory, 'All'>;
+  featuredProjectSlugs?: string[];
 }
 
 export interface RealEstateServicePillar {
@@ -153,6 +195,7 @@ export interface IndustryProfile {
   featured?: boolean;
   route?: PageRoute;
   summary: string;
+  problemSolved: string;
   workflows: string[];
   relatedCategory: Exclude<PortfolioCategory, 'All'>;
 }

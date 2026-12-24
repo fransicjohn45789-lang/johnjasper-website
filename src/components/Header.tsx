@@ -25,12 +25,10 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 h-16 bg-[#FAF9F6]/95 backdrop-blur-sm border-b border-[#E5E3DC]">
+    <header className="sticky top-0 z-40 h-16 bg-[#FAFAF7]/95 backdrop-blur-sm border-b border-[#E2E5E1]">
       <div className="max-w-[1280px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-8">
-        {/* Zone 1: Pure dark forest green JOHN JASPER text identity */}
         <BrandLogo onClick={() => handleNav('home')} />
 
-        {/* Zone 2: 5 concise single-line text nav links */}
         <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
           {NAV_ITEMS.map((item) => {
             const isActive =
@@ -44,25 +42,24 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 onClick={() => handleNav(item.route)}
                 className={`relative text-[14px] font-medium whitespace-nowrap shrink-0 py-1 cursor-pointer transition-colors ${
                   isActive
-                    ? 'text-[#0F3D25]'
-                    : 'text-[#4A524C] hover:text-[#171A18]'
+                    ? 'text-[#154B35]'
+                    : 'text-[#4A544E] hover:text-[#202723]'
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute inset-x-0 -bottom-[20px] h-[2px] bg-[#14532D]" />
+                  <span className="absolute inset-x-0 -bottom-[20px] h-[2px] bg-[#154B35]" />
                 )}
               </button>
             );
           })}
         </nav>
 
-        {/* Zone 3: Single primary CTA */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => handleNav('contact')}
-            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-[13px] font-semibold text-[#FAF9F6] bg-[#14532D] hover:bg-[#0F3D25] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-[13px] font-semibold text-[#FAFAF7] bg-[#154B35] hover:bg-[#103C2B] rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             Discuss Your Project
           </button>
@@ -70,7 +67,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-[#171A18] hover:bg-[#EFF4F1] rounded-md transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-[#202723] hover:bg-[#EDF3EF] rounded-md transition-colors cursor-pointer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -80,7 +77,7 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden bg-[#FAF9F6] border-b border-[#E5E3DC] px-5 py-4 space-y-1 shadow-lg">
+        <div className="md:hidden bg-[#FAFAF7] border-b border-[#E2E5E1] px-5 py-4 space-y-1 shadow-lg">
           {NAV_ITEMS.map((item) => {
             const isActive = currentRoute === item.route;
             return (
@@ -88,21 +85,21 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
                 key={item.route}
                 type="button"
                 onClick={() => handleNav(item.route)}
-                className={`block w-full text-left px-3 py-2.5 text-[15px] font-medium rounded-md transition-colors ${
+                className={`block w-full text-left px-3 py-2.5 text-[15px] font-medium rounded-md transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-[#EFF4F1] text-[#0F3D25]'
-                    : 'text-[#4A524C] hover:bg-white hover:text-[#171A18]'
+                    ? 'bg-[#EDF3EF] text-[#154B35]'
+                    : 'text-[#4A544E] hover:bg-white hover:text-[#202723]'
                 }`}
               >
                 {item.label}
               </button>
             );
           })}
-          <div className="pt-3 mt-2 border-t border-[#E5E3DC]">
+          <div className="pt-3 mt-2 border-t border-[#E2E5E1]">
             <button
               type="button"
               onClick={() => handleNav('contact')}
-              className="w-full py-2.5 px-4 text-[14px] font-semibold text-white bg-[#14532D] rounded-md hover:bg-[#0F3D25] transition-colors"
+              className="w-full py-2.5 px-4 text-[14px] font-semibold text-[#FAFAF7] bg-[#154B35] rounded-md hover:bg-[#103C2B] transition-colors cursor-pointer"
             >
               Discuss Your Project
             </button>

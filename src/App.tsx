@@ -107,7 +107,7 @@ export default function App() {
     : undefined;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-[#171A18]">
+    <div className="min-h-screen flex flex-col bg-[#FAFAF7] text-[#202723]">
       <Header currentRoute={routeState.route} onNavigate={navigate} />
 
       <main className="flex-1">
