@@ -82,6 +82,19 @@ export const INDUSTRIES: IndustryProfile[] = [
     ],
   },
   {
+    id: 'retail-businesses',
+    title: 'Retail Businesses',
+    relatedCategory: 'Shopify',
+    problemSolved: 'In-store and online teams lose time checking stock availability, answering repeat opening-hours questions, and following up with enquiries manually.',
+    summary:
+      'Connected product catalogues, WhatsApp stock and order enquiry flows, customer follow-up emails, and steady multi-platform promotions.',
+    workflows: [
+      'Stock & product availability enquiries',
+      'Order updates & click-and-collect notices',
+      'Seasonal campaign & social scheduling',
+    ],
+  },
+  {
     id: 'hotels-hospitality',
     title: 'Hotels & Hospitality',
     relatedCategory: 'Websites',

@@ -152,6 +152,7 @@ export const SERVICES_LIST: ServicePageData[] = [
       { name: 'CRM & sales pipeline automation', detail: 'Captures, tags, deduplicates, and assigns enquiries automatically with clear stage tracking.' },
       { name: 'Email & follow-up automation', detail: 'Sends prompt acknowledgements and polite check-ins that pause instantly when a prospect replies.' },
       { name: 'Reporting digests & internal alerts', detail: 'Delivers clear summaries to email or Telegram when thresholds trigger or follow-ups stall.' },
+      { name: 'API integrations & custom connectors', detail: 'Links third-party software, webhooks, forms, and databases cleanly through authorized endpoints.' },
     ],
     integrations: [
       'n8n workflows',

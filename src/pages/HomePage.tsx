@@ -177,7 +177,7 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
                 onClick={() => onNavigate('portfolio')}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-white hover:bg-[#EDF3EF] text-[#202723] border border-[#E2E5E1] text-[14.5px] font-semibold rounded-md transition-colors cursor-pointer"
               >
-                Explore Our Work
+                View Portfolio
               </button>
             </div>
           </div>
@@ -271,6 +271,39 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
             </button>
           </div>
 
+          <div className="bg-white border border-[#D4E2D9] rounded-2xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <h3 className="text-[26px] sm:text-[32px] font-bold tracking-[-0.02em] leading-[1.15] text-[#202723]">
+                Intelligent Automation for Modern Businesses
+              </h3>
+              <p className="text-[15.5px] leading-relaxed text-[#4A544E] max-w-xl">
+                Connect your business tools, automate repetitive tasks, manage customer enquiries
+                and improve daily operations with intelligent systems built around your business
+                needs.
+              </p>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('services')}
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#154B35] hover:bg-[#103C2B] text-[#FAFAF7] text-[14px] font-semibold rounded-md transition-colors cursor-pointer"
+                >
+                  Explore Automation Services
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="rounded-xl overflow-hidden border border-[#E2E5E1] bg-[#FAFAF7] aspect-[16/10]">
+                <ImageWithFallback
+                  src={ASSETS.automationDashboard}
+                  alt="Connected business automation dashboard interface inside a modern office workspace"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Primary featured WhatsApp card */}
             <div className="md:col-span-2 lg:col-span-2 bg-[#103C2B] text-[#FAFAF7] rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6">
@@ -337,7 +370,7 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#154B35]">
-                View service <ArrowRight className="w-4 h-4" />
+                Explore Service <ArrowRight className="w-4 h-4" />
               </span>
             </button>
 
@@ -358,7 +391,7 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#154B35]">
-                View service <ArrowRight className="w-4 h-4" />
+                Explore Service <ArrowRight className="w-4 h-4" />
               </span>
             </button>
 
@@ -378,7 +411,7 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#154B35]">
-                View service <ArrowRight className="w-4 h-4" />
+                Explore Service <ArrowRight className="w-4 h-4" />
               </span>
             </button>
 
@@ -398,7 +431,7 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#154B35]">
-                View service <ArrowRight className="w-4 h-4" />
+                Explore Service <ArrowRight className="w-4 h-4" />
               </span>
             </button>
           </div>

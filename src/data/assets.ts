@@ -1,5 +1,6 @@
 export const ASSETS = {
   heroBusinessAutomation: '/src/assets/images/hero_business_automation_1798150926002.jpg',
+  automationDashboard: '/src/assets/images/automation_dashboard_clean_1798228595364.jpg',
   shopifyMerchandise: '/src/assets/images/shopify_studio_merchandise_1798150926257.jpg',
   clinicReception: '/src/assets/images/modern_clinic_reception_1798150926761.jpg',
   heroRealEstate: '/src/assets/images/hero_real_estate_architecture_1798146879884.jpg',
