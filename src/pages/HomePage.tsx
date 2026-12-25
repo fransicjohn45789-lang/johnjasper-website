@@ -297,8 +297,8 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
               <div className="rounded-xl overflow-hidden border border-[#E2E5E1] bg-[#FAFAF7] aspect-[16/10]">
                 <ImageWithFallback
                   src={ASSETS.automationDashboard}
-                  alt="Connected business automation dashboard interface inside a modern office workspace"
-                  className="w-full h-full object-cover"
+                  alt="Business automation dashboard showing leads, invoices, analytics, WhatsApp automation, email automation, AI reply assistant, and workflow automation"
+                  className="w-full h-full object-contain"
                 />
               </div>
             </div>
