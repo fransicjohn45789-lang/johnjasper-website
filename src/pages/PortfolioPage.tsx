@@ -50,8 +50,8 @@ export function PortfolioPage({ onNavigate, onOpenProject }: PortfolioPageProps)
           </h1>
           <p className="text-[16px] text-[#4A544E] leading-relaxed">
             Genuine uploaded workflow screenshots and playable MP4 technical references appear first,
-            followed by clearly labeled concept builds and honest video storyboards where rendered
-            video files are pending upload.
+            followed by clearly labeled interactive concept builds. The two playable MP4 video
+            demonstrations appear under both AI and Automation and AI Video.
           </p>
         </div>
 

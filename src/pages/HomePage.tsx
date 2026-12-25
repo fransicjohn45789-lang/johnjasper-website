@@ -4,7 +4,6 @@ import {
   Check,
   ChevronDown,
   Copy,
-  Film,
   Mail,
   MessageSquare,
   PhoneCall,
@@ -109,11 +108,11 @@ const FAQS = [
   },
   {
     q: 'Can you create AI video advertisements?',
-    a: 'Yes. We structure short-form promotional advertisements, product demos, explainer scripts, and spokesperson concepts sized cleanly for websites, YouTube, TikTok, Instagram Reels, and Facebook. Storyboards on this site are clearly labeled where final rendered MP4 files are pending.',
+    a: 'Yes. We structure and plan short-form promotional advertisements, product demos, explainers, and spokesperson concepts sized cleanly for websites, YouTube, TikTok, Instagram Reels, and Facebook. Only real, playable MP4 video files are published in our portfolio.',
   },
   {
     q: 'What do the portfolio demonstrations represent?',
-    a: 'Every item is labeled honestly. Uploaded n8n screenshots are technical architecture demonstrations (with private host URLs redacted). The two playable MP4 videos are educational technical references flagged for ownership confirmation prior to public marketing use. Remaining items are original concept builds or video storyboards.',
+    a: 'Every item is labeled honestly. Uploaded n8n screenshots are technical architecture demonstrations (with private host URLs redacted). The two playable MP4 videos are educational technical references flagged for ownership confirmation prior to public marketing use, appearing under both AI and Automation and AI Video. Remaining items are original interactive concept builds.',
   },
   {
     q: 'How are projects priced?',
@@ -474,23 +473,17 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
         </div>
       </section>
 
-      {/* 7. PROFESSIONAL INTRODUCTION VIDEO (HONEST MISSING ASSET DISCLOSURE) */}
+      {/* 7. BRAND OVERVIEW */}
       <section className="bg-[#202723] text-[#FAFAF7]">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-4">
-              <div className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#A7CEB8]">
-                <Film className="w-4 h-4" />
-                Brand Introduction Video (45–60s)
+              <div className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#A7CEB8]">
+                About {BRAND_NAME}
               </div>
               <h2 className="text-[30px] sm:text-[36px] font-bold tracking-[-0.02em] leading-[1.15]">
                 Discover What JOHN JASPER Can Build for Your Business
               </h2>
-              <p className="text-[14.5px] text-white/75 leading-relaxed">
-                This slot is reserved for the rendered 45 to 60 second brand introduction video.
-                The final MP4 recording has not yet been uploaded, so no fake playback control is
-                shown here. The approved voiceover script appears beside it ready for recording.
-              </p>
               <div className="pt-2">
                 <button
                   type="button"
@@ -503,24 +496,17 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-[#151A17] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10 text-[12px] font-mono-tech text-[#A7CEB8]">
-                <span>APPROVED VOICEOVER SCRIPT</span>
-                <span>MEDIA STATUS: MP4 PENDING</span>
-              </div>
-              <div className="space-y-3 text-[14.5px] leading-relaxed text-white/85">
-                <p>Running a business should not mean spending every day answering repetitive questions, chasing enquiries and managing disconnected systems.</p>
-                <p>At JOHN JASPER, we build intelligent solutions designed to make your business work better.</p>
-                <p>From WhatsApp automation and AI receptionists to intelligent agents, automated customer follow up and connected business workflows, we bring your essential business tools together.</p>
-                <p>We also build professional websites, Shopify stores and automated social media systems designed around your business goals.</p>
-                <p>Whether you manage a clinic, real estate agency, ecommerce brand or growing company, we can develop a solution around your needs.</p>
-                <p>Less repetitive work. Better communication. More time to focus on your business.</p>
-                <p className="pt-2 font-semibold text-white">
-                  {BRAND_NAME}. Intelligent solutions for modern businesses. Let us discuss your next project.
-                </p>
-              </div>
+            <div className="lg:col-span-7 bg-[#151A17] border border-white/10 rounded-2xl p-6 sm:p-8 space-y-3 text-[15px] leading-relaxed text-white/85">
+              <p>Running a business should not mean spending every day answering repetitive questions, chasing enquiries and managing disconnected systems.</p>
+              <p>At JOHN JASPER, we build intelligent solutions designed to make your business work better.</p>
+              <p>From WhatsApp automation and AI receptionists to intelligent agents, automated customer follow up and connected business workflows, we bring your essential business tools together.</p>
+              <p>We also build professional websites, Shopify stores and automated social media systems designed around your business goals.</p>
+              <p>Whether you manage a clinic, real estate agency, ecommerce brand or growing company, we can develop a solution around your needs.</p>
+              <p className="pt-2 font-semibold text-white">
+                {BRAND_NAME}. Less repetitive work. Better communication. More time to focus on your business.
+              </p>
               <div className="pt-3 border-t border-white/10 text-[12px] text-white/55">
-                End card: {BRAND_NAME} · {SITE_URL}
+                {BRAND_NAME} · {SITE_URL}
               </div>
             </div>
           </div>
@@ -712,10 +698,10 @@ export function HomePage({ onNavigate, onOpenService, onOpenProject }: HomePageP
               Short-form advertisements &amp; explainers planned for 16:9 and 9:16 feeds.
             </h2>
             <p className="text-[15px] text-[#4A544E] leading-relaxed">
-              We prepare scripts, storyboards, captions, and aspect-safe cuts for WhatsApp
-              automation, AI receptionists, clinics, Shopify products, real estate listings, social
-              workflows, connected systems, and spokesperson ads. Eight storyboard blueprints live
-              in our portfolio while rendered commercial MP4s remain pending upload.
+              We plan and produce clear short-form advertisements, product showcases, explainers,
+              and captions sized cleanly for websites, YouTube, TikTok, Instagram Reels, and
+              Facebook. Only real, playable MP4 video files appear in our portfolio — view the two
+              playable demonstrations above or inside the AI Video category.
             </p>
           </div>
           <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">

@@ -4,11 +4,11 @@ import { REAL_ESTATE_CONCEPTS_DATA } from './conceptsRealEstate';
 import { AGENTS_AND_OPS_CONCEPTS } from './conceptsAgentsAndOps';
 import { WEB_AND_MEDIA_CONCEPTS } from './conceptsWebAndMedia';
 
-// Exact 45 distinct published portfolio projects (zero duplicates, zero Author Publicity):
+// Exact 37 distinct published portfolio projects (zero duplicates, zero unfinished storyboards):
 // AI and Automation: 19 (6 genuine uploaded evidence + 8 Real Estate + 5 additional concepts)
 // Websites: 9 (3 Real Estate + 6 multi-industry)
 // Shopify: 9
-// AI Video: 8 (7 cross-industry storyboards + 1 Real Estate storyboard; MP4s honestly flagged pending)
+// AI Video: 2 (the 2 real playable MP4 video references, cross-listed from AI and Automation)
 export const PORTFOLIO_CONCEPTS: PortfolioConcept[] = [
   ...TECHNICAL_EVIDENCE_PROJECTS,
   ...AGENTS_AND_OPS_CONCEPTS,
@@ -24,7 +24,7 @@ export const TECHNICAL_SCREENSHOT_PROJECTS: PortfolioConcept[] =
 export const PLAYABLE_VIDEO_PROJECTS: PortfolioConcept[] =
   TECHNICAL_EVIDENCE_PROJECTS.filter((c) => Boolean(c.videoAsset));
 
-// Real Estate industry subset (all 12 preserved concepts)
+// Real Estate industry subset (11 preserved concepts; unfinished RE-12 storyboard removed)
 export const REAL_ESTATE_CONCEPTS: PortfolioConcept[] =
   PORTFOLIO_CONCEPTS.filter((c) => c.isRealEstate);
 

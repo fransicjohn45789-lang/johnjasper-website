@@ -327,14 +327,13 @@ export const SERVICES_LIST: ServicePageData[] = [
       'Email launch campaigns',
     ],
     handoverRules: [
-      'We honestly label storyboard concepts where final MP4 video assets have not yet been rendered or uploaded.',
+      'Only real, playable MP4 video files are published in the public portfolio.',
       'No fabricated testimonials, misleading product demos, or unauthorized likenesses are produced.',
     ],
     relatedCategory: 'AI Video',
     featuredProjectSlugs: [
-      'ai-video-whatsapp-business-automation',
-      'ai-video-shopify-product-advertisement',
-      'luxury-property-promotional-video',
+      'jarvis-ai-assistant-voice-interaction',
+      'interactive-ai-assistant-robotics-demo',
     ],
   },
   {
@@ -356,7 +355,7 @@ export const SERVICES_LIST: ServicePageData[] = [
       { name: 'Property & developer websites', detail: 'Residential, commercial, rental, and phased project launch showcases.' },
       { name: 'Enquiry & viewing automation', detail: 'AI receptionists, WhatsApp booking flows, and travel-buffered viewing calendars.' },
       { name: 'CRM & rental management systems', detail: 'Buyer matching, pipeline tracking, tenant requests, and follow-up discipline.' },
-      { name: 'Property marketing & video workflows', detail: 'Multi-platform social publishing queues and promotional video storyboards.' },
+      { name: 'Property marketing & video workflows', detail: 'Multi-platform social publishing queues and promotional video production.' },
     ],
     integrations: [
       'Authorized listing feeds',

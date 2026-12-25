@@ -26,8 +26,7 @@ export type RealEstateSubCategory =
 export type ProjectStatusLabel =
   | 'Technical demonstration'
   | 'Educational technical reference'
-  | 'Concept build'
-  | 'Video storyboard (media pending)';
+  | 'Concept build';
 
 export interface EvidenceImage {
   src: string;
@@ -67,7 +66,7 @@ export interface ProjectArtifact {
 }
 
 export type DemoType =
-  // 12 preserved Real Estate interactive demos
+  // 11 preserved Real Estate interactive demos
   | 'luxury-residential'
   | 'commercial-platform'
   | 'ai-receptionist'
@@ -86,7 +85,6 @@ export type DemoType =
   | 'website-showcase'
   | 'shopify-storefront'
   | 'social-calendar'
-  | 'video-storyboard'
   // Genuine uploaded evidence types
   | 'technical-screenshot'
   | 'video-demo';

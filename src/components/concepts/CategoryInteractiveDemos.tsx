@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Check,
-  Film,
   Pause,
   Play,
   ShieldAlert,
@@ -381,91 +380,6 @@ export function SocialCalendarDemo({ concept }: ConceptDemoProps) {
             {approvals[selected] ? 'Return to Review' : 'Approve Draft'}
           </button>
         </div>
-      </div>
-    </div>
-  );
-}
-
-// Honest AI Video Production Storyboard (NO fake play button; clearly marks pending MP4)
-export function VideoStoryboardDemo({ concept }: ConceptDemoProps) {
-  const scenes = concept.demoConfig?.scenes ?? [];
-  const [idx, setIdx] = useState(0);
-  const [vertical, setVertical] = useState(false);
-
-  const current = scenes[idx] ?? scenes[0];
-  if (!current) return null;
-
-  return (
-    <div className="bg-[#202723] text-[#FAFAF7] rounded-xl border border-[#2E3732] p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-        <div className="flex items-center gap-2.5 text-[13px] text-[#EDF3EF]">
-          <Film className="w-4 h-4 shrink-0" />
-          <span>Production storyboard only — rendered MP4 video file pending upload</span>
-        </div>
-
-        <div className="flex gap-1 bg-white/10 p-1 rounded-md">
-          <button
-            type="button"
-            onClick={() => setVertical(false)}
-            className={`px-2.5 py-1 text-[12px] rounded cursor-pointer ${
-              !vertical ? 'bg-[#FAFAF7] text-[#202723] font-medium' : 'text-white/75'
-            }`}
-          >
-            16:9 YouTube / Web
-          </button>
-          <button
-            type="button"
-            onClick={() => setVertical(true)}
-            className={`px-2.5 py-1 text-[12px] rounded cursor-pointer ${
-              vertical ? 'bg-[#FAFAF7] text-[#202723] font-medium' : 'text-white/75'
-            }`}
-          >
-            9:16 Reels / TikTok
-          </button>
-        </div>
-      </div>
-
-      <div className="flex justify-center bg-[#141916] rounded-lg p-5">
-        <div
-          className={`relative overflow-hidden rounded-md bg-[#103C2B] border border-white/15 flex flex-col justify-between p-5 ${
-            vertical ? 'w-[240px] min-h-[340px]' : 'w-full max-w-[740px] min-h-[240px]'
-          }`}
-        >
-          <div className="flex items-center justify-between text-[11px] font-mono-tech text-[#EDF3EF]/80">
-            <span>SCENE 0{idx + 1} OF 0{scenes.length}</span>
-            <span>{current.time}</span>
-          </div>
-
-          <div className="space-y-2 py-4">
-            <div className="text-[18px] font-semibold text-white">{current.title}</div>
-            <p className="text-[13px] text-[#EDF3EF]/90 leading-relaxed">
-              Voiceover: &ldquo;{current.voiceover}&rdquo;
-            </p>
-            <p className="text-[11px] text-white/65">{current.formatNote}</p>
-          </div>
-
-          <div className="text-[11px] text-white/55 border-t border-white/10 pt-2">
-            Frame guide: {vertical ? '9:16 Vertical' : '16:9 Landscape'} · Select any beat below to inspect script
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        {scenes.map((scene, i) => (
-          <button
-            key={scene.title}
-            type="button"
-            onClick={() => setIdx(i)}
-            className={`p-3 rounded-md border text-left cursor-pointer transition-colors ${
-              idx === i
-                ? 'bg-[#154B35] border-[#EDF3EF]/60 text-white'
-                : 'bg-white/5 border-white/10 text-white/70 hover:text-white hover:bg-white/10'
-            }`}
-          >
-            <div className="text-[11px] font-mono-tech tabular-nums">{scene.time}</div>
-            <div className="text-[12px] font-medium mt-0.5">{scene.title}</div>
-          </button>
-        ))}
       </div>
     </div>
   );

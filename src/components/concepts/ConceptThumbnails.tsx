@@ -1,4 +1,4 @@
-import { Film, PlayCircle } from 'lucide-react';
+import { PlayCircle } from 'lucide-react';
 import type { PortfolioConcept } from '../../types/site';
 import { ASSETS } from '../../data/assets';
 import { ImageWithFallback } from '../ImageWithFallback';
@@ -189,26 +189,15 @@ export function ConceptThumbnail({ concept }: ConceptThumbnailProps) {
 
     case 'AI Video':
     default:
-      // Honest storyboard card (no fake play button!)
       return (
         <div className="aspect-[16/10] w-full bg-[#202723] text-white p-5 flex flex-col justify-between">
           <div className="flex items-center justify-between text-[11px] text-white/70">
             <span className="font-semibold text-white truncate pr-2">{concept.fictionalBrand}</span>
             <span className="font-mono-tech tabular-nums shrink-0">{concept.orderNumber}</span>
           </div>
-          <div className="flex items-start gap-2.5">
-            <Film className="w-5 h-5 text-[#EDF3EF]/80 shrink-0 mt-0.5" />
-            <div className="space-y-1">
-              <div className="text-[12px] font-medium text-white/95">
-                {concept.demoConfig?.primaryMetricValue || 'Script & Storyboard'}
-              </div>
-              <div className="text-[10px] text-white/60">
-                Video file pending final render / upload
-              </div>
-            </div>
-          </div>
+          <div className="text-[13px] font-medium text-white/90">{concept.title}</div>
           <div className="text-[10px] text-white/55 border-t border-white/10 pt-2">
-            Video storyboard · No placeholder playback
+            {concept.industry}
           </div>
         </div>
       );

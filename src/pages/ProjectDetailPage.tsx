@@ -32,7 +32,6 @@ import {
   WebsiteShowcaseDemo,
   ShopifyStorefrontDemo,
   SocialCalendarDemo,
-  VideoStoryboardDemo,
 } from '../components/concepts/CategoryInteractiveDemos';
 
 interface ProjectDetailPageProps {
@@ -113,8 +112,6 @@ export function ProjectDetailPage({
         return <ShopifyStorefrontDemo concept={concept} />;
       case 'social-calendar':
         return <SocialCalendarDemo concept={concept} />;
-      case 'video-storyboard':
-        return <VideoStoryboardDemo concept={concept} />;
       default:
         return null;
     }
