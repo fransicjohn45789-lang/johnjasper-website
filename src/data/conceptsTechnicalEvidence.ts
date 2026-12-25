@@ -144,7 +144,7 @@ export const TECHNICAL_EVIDENCE_PROJECTS: PortfolioConcept[] = [
     orderNumber: 'E-02',
     title: 'SEO Content Generation Pipeline (n8n)',
     fictionalBrand: 'n8n Workflow Evidence',
-    subtitle: 'Six connected research, keyword expansion, content planning, and article drafting sub-workflows.',
+    subtitle: 'Seven connected research, keyword expansion, content planning, and article drafting sub-workflows.',
     industry: 'Marketing Agencies & Content Operations',
     industryTags: ['Marketing Agencies', 'Professional Services', 'Ecommerce', 'Shopify', 'Founders'],
     primaryCategory: 'AI and Automation',

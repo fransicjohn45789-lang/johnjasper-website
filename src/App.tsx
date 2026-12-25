@@ -106,6 +106,42 @@ export default function App() {
     ? SERVICES_LIST.find((s) => s.slug === routeState.slug)
     : undefined;
 
+  useEffect(() => {
+    const defaultTitle = 'JOHN JASPER — AI Automation • Websites • Shopify • AI Video';
+    const defaultDesc =
+      'From WhatsApp automation and AI receptionists to connected websites, Shopify stores and automated marketing systems, we build practical solutions around your business needs.';
+
+    let title = defaultTitle;
+    let desc = defaultDesc;
+
+    if (routeState.route === 'services') {
+      title = 'Services — JOHN JASPER';
+      desc = 'WhatsApp automation, AI receptionists, custom AI agents, n8n workflows, social media automation, websites, Shopify, AI video, and real estate solutions.';
+    } else if (routeState.route === 'service-detail' && activeService) {
+      title = `${activeService.title} — JOHN JASPER`;
+      desc = activeService.summary;
+    } else if (routeState.route === 'real-estate') {
+      title = 'Real Estate AI, Automation & Website Solutions — JOHN JASPER';
+      desc = 'Spend less time chasing leads and more time closing property deals with practical AI, automation, and property websites.';
+    } else if (routeState.route === 'industries') {
+      title = 'Industries We Serve — JOHN JASPER';
+      desc = 'Practical AI automation, websites, and connected workflows for real estate, dental, veterinary, medical, ecommerce, Shopify, hospitality, and local services.';
+    } else if (routeState.route === 'portfolio') {
+      title = 'Portfolio — JOHN JASPER';
+      desc = `Explore ${PORTFOLIO_CONCEPTS.length} distinct technical workflow demonstrations, playable video references, websites, Shopify stores, and automation concepts.`;
+    } else if (routeState.route === 'project' && activeConcept) {
+      title = `${activeConcept.title} — JOHN JASPER`;
+      desc = activeConcept.subtitle;
+    } else if (routeState.route === 'contact') {
+      title = 'Contact — JOHN JASPER';
+      desc = 'Discuss your AI automation, website, Shopify, or video project by email.';
+    }
+
+    document.title = title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', desc);
+  }, [routeState.route, activeConcept, activeService]);
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF7] text-[#202723]">
       <Header currentRoute={routeState.route} onNavigate={navigate} />

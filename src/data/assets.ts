@@ -21,7 +21,7 @@ export const TECHNICAL_SCREENSHOTS = {
   },
   seoContentPipeline: {
     src: '/assets/portfolio/n8n-seo-content-generation-pipeline.png',
-    alt: 'n8n workflow editor showing the SEO Content Generation Pipeline across six grouped automation modules',
+    alt: 'n8n workflow editor showing the SEO Content Generation Pipeline across seven grouped automation modules',
     caption: 'SEO Content Generation Pipeline (n8n workflow editor): ICP Generator, Keyword Research, Longtail Keyword, Subtopic Ideas, Blog Data Collection, Blog Content Strategy, and Blog Writing.',
     width: 1080,
     height: 527,

@@ -22,7 +22,6 @@ import {
   ViewingSchedulerDemo,
   RentalManagementDemo,
   SocialPublishingDemo,
-  PromoVideoDemo,
   DeveloperLaunchDemo,
   InvestorQualificationDemo,
 } from '../components/concepts/ConceptPreviewB';
@@ -96,8 +95,6 @@ export function ProjectDetailPage({
         return <RentalManagementDemo />;
       case 'social-publishing':
         return <SocialPublishingDemo />;
-      case 'promo-video':
-        return <PromoVideoDemo />;
       case 'developer-launch':
         return <DeveloperLaunchDemo />;
       case 'investor-qualification':

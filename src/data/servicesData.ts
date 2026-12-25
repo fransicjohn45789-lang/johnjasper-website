@@ -277,7 +277,7 @@ export const SERVICES_LIST: ServicePageData[] = [
       { name: 'Product page improvements', detail: 'Clear specs, sizing advice, bundle layouts, dispatch transparency, and FAQ clarity.' },
       { name: 'Ecommerce, order management & inventory automation', detail: 'Connects order events, fulfillment notices, and low-stock threshold alerts cleanly.' },
       { name: 'Customer support, email marketing & WhatsApp ecommerce', detail: 'Post-purchase care flows, order-status triage, and consented WhatsApp restock/order messaging.' },
-      { name: 'Product video advertisements', detail: 'Short-form product ad storyboards and cuts sized cleanly for storefront pages, Reels, TikTok, and YouTube.' },
+      { name: 'Product video advertisements', detail: 'Short-form product ad concepts and cuts sized cleanly for storefront pages, Reels, TikTok, and YouTube.' },
     ],
     integrations: [
       'Shopify storefronts',

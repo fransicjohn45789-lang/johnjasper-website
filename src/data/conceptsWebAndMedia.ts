@@ -3,7 +3,6 @@ import type { PortfolioConcept } from '../types/site';
 // 6 non-Real-Estate Websites (+ 3 Real Estate = 9)
 // 9 Shopify concepts (= 9)
 // Unfinished AI Video storyboards removed; AI Video tab lists the 2 real playable MP4s
-// ZERO Author Publicity concepts!
 export const WEB_AND_MEDIA_CONCEPTS: PortfolioConcept[] = [
   // =========================================================================
   // 6 WEBSITES (+ 3 Real Estate = 9 Websites total)

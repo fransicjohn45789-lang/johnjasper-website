@@ -76,7 +76,6 @@ export type DemoType =
   | 'viewing-scheduler'
   | 'rental-management'
   | 'social-publishing'
-  | 'promo-video'
   | 'developer-launch'
   | 'investor-qualification'
   // Additional concept archetypes

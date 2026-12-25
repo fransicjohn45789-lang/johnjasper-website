@@ -11,8 +11,8 @@ export function ContactPage() {
   const [draftPrepared, setDraftPrepared] = useState(false);
 
   const isWebFocus =
-    focus.includes('Website') ||
-    focus.includes('Shopify');
+    focus === 'Website Development or Redesign' ||
+    focus === 'Shopify Store & Ecommerce Automation';
 
   const activeEmail = isWebFocus ? WEB_EMAIL : SERVICE_EMAIL;
 

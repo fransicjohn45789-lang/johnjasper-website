@@ -79,7 +79,10 @@ export function Header({ currentRoute, onNavigate }: HeaderProps) {
       {mobileOpen && (
         <div className="md:hidden bg-[#FAFAF7] border-b border-[#E2E5E1] px-5 py-4 space-y-1 shadow-lg">
           {NAV_ITEMS.map((item) => {
-            const isActive = currentRoute === item.route;
+            const isActive =
+              currentRoute === item.route ||
+              (item.route === 'services' && currentRoute === 'service-detail') ||
+              (item.route === 'portfolio' && currentRoute === 'project');
             return (
               <button
                 key={item.route}

@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Check,
   Copy,
-  Pause,
-  Play,
   ShieldAlert,
 } from 'lucide-react';
 import { ASSETS } from '../../data/assets';
@@ -265,127 +263,6 @@ export function SocialPublishingDemo() {
             {approved[channel] ? 'Move Back to Review' : 'Approve Draft'}
           </button>
         </div>
-      </div>
-    </div>
-  );
-}
-
-// 10. Luxury Property Promotional Video
-export function PromoVideoDemo() {
-  const scenes = [
-    {
-      time: '00:00 – 00:15',
-      title: 'Establishing Dusk Frame',
-      src: ASSETS.aerialEstate,
-      vo: 'Suspended above terraced olive groves, The Glasshouse frames uninterrupted coastal twilight.',
-    },
-    {
-      time: '00:15 – 00:32',
-      title: 'Living Pavilion & Light',
-      src: ASSETS.luxuryInterior,
-      vo: 'Honed travertine, pale oak flooring, and full-height glazing dissolve the line between interior and horizon.',
-    },
-    {
-      time: '00:32 – 00:48',
-      title: 'Courtyard & Reflecting Pool',
-      src: ASSETS.heroRealEstate,
-      vo: 'Designed for calm evenings outdoors alongside the sheltered limestone lap pool.',
-    },
-    {
-      time: '00:48 – 01:00',
-      title: 'Closing Call-to-Action',
-      src: ASSETS.developerWaterfront,
-      vo: 'Private viewings by appointment. Request the complete architectural dossier online.',
-    },
-  ];
-
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(false);
-  const [vertical, setVertical] = useState(false);
-
-  useEffect(() => {
-    if (!playing) return;
-    const t = window.setInterval(() => {
-      setIndex((prev) => (prev + 1) % scenes.length);
-    }, 3200);
-    return () => window.clearInterval(t);
-  }, [playing, scenes.length]);
-
-  const active = scenes[index];
-
-  return (
-    <div className="bg-[#0B1117] text-white rounded-xl border border-white/10 overflow-hidden p-6 space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setPlaying((p) => !p)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white text-[#0B1117] text-[13px] font-semibold rounded-md cursor-pointer"
-          >
-            {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            {playing ? 'Pause Storyboard' : 'Play Storyboard'}
-          </button>
-          <span className="text-[12px] font-mono-tech text-slate-400 tabular-nums">
-            {active.time}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1 bg-white/10 p-1 rounded-md">
-          <button
-            type="button"
-            onClick={() => setVertical(false)}
-            className={`px-2.5 py-1 text-[12px] rounded cursor-pointer ${
-              !vertical ? 'bg-white text-[#0B1117] font-medium' : 'text-slate-300'
-            }`}
-          >
-            16:9 YouTube
-          </button>
-          <button
-            type="button"
-            onClick={() => setVertical(true)}
-            className={`px-2.5 py-1 text-[12px] rounded cursor-pointer ${
-              vertical ? 'bg-white text-[#0B1117] font-medium' : 'text-slate-300'
-            }`}
-          >
-            9:16 Reels
-          </button>
-        </div>
-      </div>
-
-      <div className="flex justify-center bg-black/50 rounded-lg p-4">
-        <div
-          className={`relative overflow-hidden rounded-md transition-all duration-300 ${
-            vertical ? 'w-[240px] aspect-[9/16]' : 'w-full max-w-[780px] aspect-[16/9]'
-          }`}
-        >
-          <ImageWithFallback src={active.src} alt={active.title} />
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4">
-            <div className="text-[11px] text-slate-300 font-mono-tech">{active.time}</div>
-            <div className="text-[15px] font-semibold mt-0.5">{active.title}</div>
-            <p className="text-[12px] text-slate-200 mt-1">{active.vo}</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        {scenes.map((scene, i) => (
-          <button
-            key={scene.title}
-            type="button"
-            onClick={() => {
-              setPlaying(false);
-              setIndex(i);
-            }}
-            className={`p-3 rounded-md border text-left cursor-pointer transition-colors ${
-              index === i
-                ? 'bg-white/15 border-white text-white'
-                : 'bg-white/5 border-white/10 text-slate-400 hover:text-white'
-            }`}
-          >
-            <div className="text-[11px] font-mono-tech tabular-nums">{scene.time}</div>
-            <div className="text-[12px] font-medium mt-1">{scene.title}</div>
-          </button>
-        ))}
       </div>
     </div>
   );
